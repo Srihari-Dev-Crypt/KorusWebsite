@@ -1,0 +1,34 @@
+name: Verify archive
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+      - run: npm ci
+      - run: npm audit --audit-level=moderate
+      - run: npm run test:security
+      - run: supabase start
+      - run: npm run test:db
+      - name: Configure ephemeral test stack
+        shell: bash
+        run: |
+          eval "$(supabase status -o env | sed -nE '/^(ANON_KEY|API_URL|SERVICE_ROLE_KEY)=/p')"
+          echo "::add-mask::$SERVICE_ROLE_KEY"
+          echo "NEXT_PUBLIC_SUPABASE_URL=$API_URL" >> "$GITHUB_ENV"
+          echo "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=$ANON_KEY" >> "$GITHUB_ENV"
+          echo "TEST_LOCAL_SERVICE_KEY=$SERVICE_ROLE_KEY" >> "$GITHUB_ENV"
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:browser
+

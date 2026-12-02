@@ -1,0 +1,3 @@
+import Link from 'next/link';
+import {ArrowUpRight} from 'lucide-react';
+export function PerformanceCollections(){return <div className="pub-collections">{[{name:'Music',note:'Voices. Strings. Everything in between.',image:'guitar',href:'/music',index:'01'},{name:'Dance',note:'Movement with something to say.',image:'dance',href:'/dance',index:'02'}].map(c=><Link href={c.href} className={'pub-collection pub-collection-'+c.image} key={c.href}><img src={'/images/korus/'+c.image+'.webp'} alt="" loading="lazy"/><div><span>{c.index} / EXPLORE</span><h3>{c.name}<ArrowUpRight/></h3><p>{c.note}</p></div></Link>)}</div>}

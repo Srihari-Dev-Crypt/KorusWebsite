@@ -1,0 +1,349 @@
+.ka-work,
+.ka-auth {
+  --ka-text: var(--ink);
+  --ka-muted: var(--muted, #aaa7b2);
+  --ka-bg: var(--panel);
+  --ka-line: var(--line);
+  --ka-accent: var(--accent);
+  color: var(--ka-text);
+  font-family: inherit;
+}
+.ka-work {
+  margin: 0 auto;
+  max-width: 1260px;
+  width: 100%;
+  padding: clamp(20px, 4vw, 64px);
+}
+.ka-work h1,
+.ka-auth h1 {
+  font-size: clamp(36px, 5vw, 64px);
+  font-weight: 650;
+  letter-spacing: -0.055em;
+  line-height: 1.02;
+  margin: 0.3em 0;
+}
+.ka-work h2 {
+  font-size: 22px;
+  letter-spacing: -0.04em;
+  margin: 0;
+}
+.ka-muted,
+.ka-heading p,
+.ka-work small,
+.ka-box p,
+.ka-auth p {
+  color: var(--ka-muted);
+  line-height: 1.65;
+}
+.ka-auth {
+  min-height: 75vh;
+  display: grid;
+  place-items: center;
+  padding: 35px 20px;
+}
+.ka-auth-card,
+.ka-form {
+  max-width: 640px;
+  width: 100%;
+  border: 1px solid var(--ka-line);
+  background: var(--ka-bg);
+  border-radius: 20px;
+  padding: clamp(22px, 4vw, 48px);
+}
+.ka-auth-card {
+  max-width: 480px;
+}
+.ka-auth-card form {
+  margin-top: 26px;
+}
+.ka-kicker {
+  font-family: monospace !important;
+  font-size: 12px !important;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--ka-accent) !important;
+}
+.ka-glyph {
+  width: 50px;
+  height: 50px;
+  border-radius: 15px;
+  display: grid;
+  place-items: center;
+  background: var(--selected);
+  color: var(--accent);
+  margin-bottom: 20px;
+}
+.ka-toolbar,
+.ka-heading,
+.ka-between,
+.ka-table article {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+.ka-heading {
+  margin: 34px 0 24px;
+}
+.ka-tabs,
+.ka-filters,
+.ka-inline,
+.ka-checks,
+.ka-chips {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.ka-tabs {
+  border-bottom: 1px solid var(--ka-line);
+  gap: 20px;
+  margin-top: 22px;
+}
+.ka-tabs a {
+  padding: 12px 0;
+}
+.ka-filters {
+  gap: 6px;
+  margin: 16px 0;
+}
+.ka-filters a,
+.ka-chips button {
+  background: var(--ka-bg);
+  border: 1px solid var(--ka-line);
+  padding: 7px 13px;
+  border-radius: 99px;
+}
+.ka-filters [aria-current="page"] {
+  color: var(--ka-accent);
+  border-color: var(--ka-accent);
+}
+.ka-work a:hover,
+.ka-link:hover {
+  text-decoration: underline;
+}
+.ka-work button,
+.ka-auth button {
+  cursor: pointer;
+}
+.ka-work button:disabled,
+.ka-auth button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.ka-primary,
+.ka-secondary {
+  width: fit-content;
+  border-radius: 9px;
+  padding: 11px 17px;
+  display: inline-flex;
+  font-size: 14px;
+  font-weight: 650;
+  justify-content: center;
+  align-items: center;
+}
+.ka-primary {
+  background: #ff815b;
+  color: #20130d;
+}
+.ka-secondary {
+  border: 1px solid var(--ka-line);
+  background: var(--ka-bg);
+  color: var(--ka-text);
+}
+.ka-link {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  background: none;
+  border: 0;
+  color: var(--ka-accent);
+  font-size: 14px;
+  width: fit-content;
+}
+.ka-work input:not([type="checkbox"]),
+.ka-work select,
+.ka-work textarea,
+.ka-auth input {
+  padding: 10px 13px;
+  border-radius: 8px;
+  border: 1px solid var(--ka-line);
+  background: var(--ka-bg);
+  color: var(--ka-text);
+  width: 100%;
+  min-width: 0;
+  line-height: 1.5;
+}
+.ka-inline > input {
+  max-width: 380px;
+}
+.ka-stack {
+  display: grid;
+  gap: 18px;
+}
+.ka-work label,
+.ka-auth label {
+  display: grid;
+  gap: 7px;
+  font-weight: 550;
+  font-size: 14px;
+}
+.ka-work .ka-check,
+.ka-checks label {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+}
+.ka-checks {
+  text-transform: capitalize;
+}
+.ka-checks input,
+.ka-check input {
+  accent-color: var(--accent);
+}
+.ka-work fieldset {
+  border: 0;
+  padding: 0;
+  min-width: 0;
+}
+.ka-box,
+.ka-table {
+  border: 1px solid var(--ka-line);
+  border-radius: 14px;
+  padding: 20px;
+  background: var(--ka-bg);
+  margin: 16px 0;
+}
+.ka-table article {
+  padding: 13px 0;
+  border-bottom: 1px solid var(--ka-line);
+}
+.ka-table article:last-child {
+  border: 0;
+}
+.ka-table small {
+  display: block;
+}
+.ka-box pre {
+  overflow: auto;
+  max-height: 280px;
+  font-size: 12px;
+}
+.ka-box summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.ka-note {
+  padding: 12px 15px;
+  border: 1px solid var(--ka-line);
+  border-radius: 8px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.ka-note code {
+  display: block;
+  user-select: all;
+}
+.ka-picker {
+  position: relative;
+  display: grid;
+  gap: 7px;
+}
+.ka-options {
+  position: absolute;
+  z-index: 4;
+  top: 100%;
+  width: 100%;
+  background: var(--ka-bg);
+  border: 1px solid var(--ka-line);
+  border-radius: 8px;
+  max-height: 240px;
+  overflow: auto;
+  padding: 6px;
+  box-shadow: 0 10px 24px #0003;
+}
+.ka-options button {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 8px;
+  text-align: left;
+}
+.ka-options button:hover,
+.ka-options button:focus-visible {
+  background: var(--selected);
+}
+.ka-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  min-width: 0;
+}
+.ka-columns > * {
+  min-width: 0;
+}
+.ka-form + .ka-box,
+.ka-form ~ .ka-box {
+  max-width: 640px;
+}
+.ka-work :focus-visible,
+.ka-auth :focus-visible {
+  outline: 2px solid var(--ka-accent);
+  outline-offset: 3px;
+}
+.ka-work a,
+.ka-auth a {
+  overflow-wrap: anywhere;
+}
+.ka-form .ka-box {
+  margin: 0;
+}
+.ka-work .ka-stack p,
+.ka-auth .ka-stack p {
+  margin: 0;
+}
+.ka-auth-card .ka-primary {
+  width: 100%;
+}
+.ka-work :where(input, select, textarea) {
+  font: inherit;
+}
+@media (max-width: 650px) {
+  .ka-heading {
+    align-items: start;
+    flex-direction: column;
+  }
+  .ka-columns {
+    grid-template-columns: 1fr;
+  }
+  .ka-toolbar {
+    align-items: start;
+  }
+  .ka-work {
+    padding: 22px 16px;
+  }
+  .ka-tabs {
+    gap: 12px;
+  }
+  .ka-heading p {
+    overflow-wrap: anywhere;
+  }
+  .ka-auth {
+    padding: 24px 12px;
+  }
+  .ka-table article {
+    align-items: start;
+  }
+  .ka-auth-card {
+    padding: 24px;
+  }
+  .ka-inline,
+  .ka-between {
+    gap: 8px;
+  }
+}
