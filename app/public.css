@@ -31,3 +31,23 @@
 .public-site .members-heading h1{font-size:clamp(55px,6vw,100px)}
 .member-cover{display:none}.public-site .member-cover{display:block;position:absolute;right:0;top:0;width:30%;height:calc(100% - 25px);object-fit:cover;object-position:50% 45%;z-index:-1}
 @media(max-width:760px){.public-site .members-heading{padding-right:0;min-height:0}.public-site .member-cover{position:relative;width:100%;height:180px;z-index:0;margin-top:25px}.public-site .members-heading h1{font-size:60px}}
+
+/* Event → crew → credited members, with native keyboard-accessible disclosures. */
+.performance-events{margin-top:5rem;display:grid;gap:4rem}
+.performance-event>header{border-bottom:1px solid var(--ar-line,#383838);padding-bottom:1.5rem;margin-bottom:1rem}
+.performance-event h2{font-size:clamp(2rem,4vw,3.5rem);line-height:1.1;margin:.5rem 0;overflow-wrap:anywhere}
+.performance-group{border-bottom:1px solid #383838}
+.performance-group summary{cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.5rem 0;list-style:revert}
+.performance-group summary small{display:block;text-transform:uppercase;font-size:.7rem;letter-spacing:.13em;color:#b7b1a6;margin-bottom:.35rem}
+.performance-group summary strong{font-size:1.4rem}
+.performance-group summary>span:last-child{font-size:.85rem;color:#b7b1a6;text-align:right}
+.performance-group-body{padding:0 0 2rem;max-width:65rem}
+.performance-group-body h3{margin:1.5rem 0 .75rem;font-size:1rem}
+.performance-member-list{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;list-style:none;padding:0}
+.performance-set-list{padding-left:1.25rem;display:grid;gap:1rem}
+.performance-set-list p{font-size:.85rem;color:#b7b1a6;white-space:pre-line}
+.performance-credits{display:grid;gap:1rem;margin-top:1rem}
+.performance-credits ul{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;list-style:none;padding:0;margin:.5rem 0}
+.performance-group a:hover,.performance-credits a:hover{text-decoration:underline}
+.performance-group summary:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+@media(max-width:600px){.performance-group summary{align-items:flex-start}.performance-group summary>span:last-child{max-width:7rem}.performance-events{margin-top:3rem}}

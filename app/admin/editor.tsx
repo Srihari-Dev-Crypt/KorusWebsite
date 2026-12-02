@@ -223,7 +223,7 @@ export function Editor({
         )}
         {entity === "events" && (
           <>
-            {input("event_date", "Event date", true, "date")}
+            {input("event_date", "Event date (optional)", false, "date")}
             {input("category", "Category", true)}
             {input("venue", "Venue")}
             {textInput("description", "Event description")}
@@ -426,6 +426,7 @@ export function Editor({
                         }
                       />
                     </label>
+                    <label>Crew / group (optional)<input value={c.crew_label || ''} maxLength={180} onChange={e=>credit(i,{crew_label:e.target.value})}/></label>
                     <Picker
                       label="Add role"
                       entity="roles"

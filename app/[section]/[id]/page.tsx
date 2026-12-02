@@ -1,3 +1,4 @@
+import {PerformanceCredits} from '@/components/performance-lineup';
 import Link from 'next/link';
 import {notFound} from 'next/navigation';
 import {cache} from 'react';
@@ -51,10 +52,10 @@ export default async function Detail({params,searchParams}:Props) {
     <section className="ar-panel"><div className="ar-panel-head"><div><h2>{showStats?'Performance history':'Performance credits'}</h2>{showStats&&profile.first&&<span className="ar-muted"><Clock3 size={13}/> {displayDate(profile.first)} – {displayDate(profile.latest)}</span>}</div></div>
     {history.length?<ol className="ar-history">{history.map(h=><li key={h.id}><div className="ar-history-title"><span className={'ar-badge '+h.department}>{h.department}</span>
       <h3><Link href={'/'+h.department+'/'+h.id}>{h.title}</Link></h3></div>
-      <p className="ar-event-line"><CalendarDays size={15}/><Link href={'/events/'+h.event_id}>{h.event_name}</Link><span>·</span>{displayDate(h.date)}</p>
+      <p className="ar-event-line"><CalendarDays size={15}/><Link href={'/events/'+h.event_id}>{h.event_name}</Link>{h.date&&<><span>·</span>{displayDate(h.date)}</>}</p>
       {h.crew&&<div className="ar-credit"><strong>Crew</strong><Link href={'/crews/'+h.crew.id}>{h.crew.name}</Link></div>}
       {h.songs.length>0&&<div className="ar-credit"><strong>Songs</strong><div className="ar-inline">{h.songs.map(s=><Link href={'/songs/'+s.id} key={s.id}>{s.name}</Link>)}</div></div>}
-      {h.participants.length>0&&<div className="ar-credit"><strong>Performers</strong><div className="ar-inline">{h.participants.map(a=><span key={a.id}><Link href={'/performers/'+a.id}>{a.name}</Link>{(a.roles.length>0||a.instrument)&&<small> ({[...a.roles,a.instrument].filter(Boolean).join(' · ')})</small>}</span>)}</div></div>}
+      {h.participants.length>0&&<PerformanceCredits row={h}/>}
       </li>)}</ol>:<ArchiveEmpty title="No performances on this page" details="Published appearances linked to this record appear here."/>}
     <Pager path={'/'+section+'/'+id} page={page} total={total}/></section>
     {section!=='crews'&&<Relations title="Associated crews" records={profile.crews} section="crews"/>}

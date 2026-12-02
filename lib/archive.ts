@@ -38,19 +38,23 @@ export async function getStats(query:Query = {}) {
 }
 
 export const getOverview = cache(async () => {
-  const [stats,recent] = await Promise.all([getStats(),configured ? (await db()).from('archive_history').select('id,title,department,event_name,date').order('date',{ascending:false}).order('id').limit(6) : Promise.resolve({data:[],error:null})]);
-  return {...stats,available:stats.available && !recent.error,recent:(recent.data ?? []).map(r=>({id:String(r.id),title:String(r.title),department:r.department as 'music'|'dance',eventName:String(r.event_name),date:String(r.date)}))};
+  const [stats,recent] = await Promise.all([getStats(),configured ? (await db()).from('archive_history').select('id,title,department,event_name,date').order('date',{ascending:false,nullsFirst:false}).order('id').limit(6) : Promise.resolve({data:[],error:null})]);
+  return {...stats,available:stats.available && !recent.error,recent:(recent.data ?? []).map(r=>({id:String(r.id),title:String(r.title),department:r.department as 'music'|'dance',eventName:String(r.event_name),date:r.date ? String(r.date) : null}))};
 });
 
 export async function getDirectory(section:Section, query:Query) {
   const page = pageOf(query), offset=(page-1)*pageSize;
   if (!configured) return {rows:[] as ArchiveRow[],count:0,available:false,page};
   const filter=valueOf(query,'q');
-  let request=(await db()).from('archive_directory').select('id,section,name,date,detail',{count:'exact'}).eq('section',section);
+  const table=section==='songs'?'archive_song_departments':'archive_directory';
+  const department=valueOf(query,'department')==='dance'?'dance':'music';
+  let request=(await db()).from(table).select('id,section,name,date,detail',{count:'exact'}).eq('section',section);
+  if(section==='songs')request=request.eq('department',department);
   if (filter) request=request.ilike('name','%'+filter.replace(/[\\%_]/g,'\\$&')+'%');
   const {data,count,error}=await request.order('date',{ascending:false,nullsFirst:false}).order('name').order('id').range(offset,offset+pageSize-1);
   if(error?.code==='PGRST103' && page>1) {
-    let recount=(await db()).from('archive_directory').select('id',{count:'exact',head:true}).eq('section',section);
+    let recount=(await db()).from(table).select('id',{count:'exact',head:true}).eq('section',section);
+    if(section==='songs')recount=recount.eq('department',department);
     if(filter) recount=recount.ilike('name','%'+filter.replace(/[\\%_]/g,'\\$&')+'%');
     const result=await recount;
     return {rows:[] as ArchiveRow[],count:result.count??0,available:!result.error,page};

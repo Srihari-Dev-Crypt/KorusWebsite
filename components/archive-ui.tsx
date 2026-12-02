@@ -27,6 +27,6 @@ export function Pager({path,page,total,query={}}:{path:string;page:number;total:
     {page<pages?<Link href={url(page+1)}>Next<ChevronRight size={16}/></Link>:<span/>}
   </nav>;
 }
-export function DirectorySearch({section,q}:{section:Section;q:string}) {
-  return <form action={'/'+section} className="ar-search"><Search aria-hidden="true" size={16}/><input aria-label={'Search '+sections[section].title.toLowerCase()} type="search" name="q" defaultValue={q} placeholder="Search by name…" maxLength={120}/><button>Search</button>{q&&<Link href={'/'+section}>Clear</Link>}</form>;
+export function DirectorySearch({section,q,department}:{section:Section;q:string;department?:'music'|'dance'}) {
+  return <form action={'/'+section} className="ar-search">{department&&<input type="hidden" name="department" value={department}/>}<Search aria-hidden="true" size={16}/><input aria-label={'Search '+sections[section].title.toLowerCase()} type="search" name="q" defaultValue={q} placeholder="Search by name…" maxLength={120}/><button>Search</button>{q&&<Link href={'/'+section+(department?'?department='+department:'')}>Clear</Link>}</form>;
 }

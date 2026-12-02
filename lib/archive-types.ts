@@ -18,8 +18,9 @@ export type Stats = {
   months: Ranked[]; active_performers: Ranked[]; active_crews: Ranked[]; top_songs: Ranked[]; role_distribution: Ranked[]; event_participation: Ranked[];
 };
 export type HistoryRow = {
-  id: string; title: string; department: Department; event_id: string; event_name: string; date: string;
-  crew: Entity | null; songs: Entity[]; participants: (Entity & {roles: string[]; instrument: string | null})[];
+  id: string; title: string; department: Department; event_id: string; event_name: string; date: string | null;
+  notes?: string | null;
+  crew: Entity | null; songs: Entity[]; participants: (Entity & {roles: string[]; instrument: string | null; crew_label?: string | null})[];
 };
 export type SearchResult = {id:string; title:string; subtitle:string; href:string; type:string};
 export const pageSize = 20;
@@ -37,5 +38,6 @@ export function pageOf(query: Query) {
 }
 export function displayDate(date: string | null) {
   if (!date) return '—';
+  if (!Number.isFinite(new Date(date).valueOf())) return '—';
   return new Intl.DateTimeFormat('en-GB', {day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(date));
 }

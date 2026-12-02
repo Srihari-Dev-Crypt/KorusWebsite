@@ -29,7 +29,7 @@ export default async function EditPage({
     let select = "*";
     if (entity === "performances")
       select =
-        "*,events(id,name,event_date),crews(id,name),performance_participants(instrument,performers(id,name),participant_roles(roles(id,name))),performance_songs(songs(id,name))";
+        "*,events(id,name,event_date),crews(id,name),performance_participants(instrument,crew_label,performers(id,name),participant_roles(roles(id,name))),performance_songs(songs(id,name))";
     if (entity === "crews")
       select = "*,crew_memberships(joined_on,left_on,performers(id,name))";
     const { data, error } = await db
@@ -48,6 +48,7 @@ export default async function EditPage({
       performance_participants?: {
         performers: Option;
         instrument: string | null;
+        crew_label: string | null;
         participant_roles: { roles: Option }[];
       }[];
       performance_songs?: { songs: Option }[];
@@ -61,6 +62,7 @@ export default async function EditPage({
       performer_id: c.performers.id,
       name: c.performers.name,
       instrument: c.instrument || "",
+      crew_label: c.crew_label || "",
       roles: c.participant_roles.map((x) => x.roles),
     }));
     const members: Membership[] = (r.crew_memberships || []).map((m) => ({

@@ -49,6 +49,7 @@ const participant = z
     name: title.optional(),
     departments: departments.optional(),
     instrument: short,
+    crew_label: short,
     role_ids: z.array(id).max(32).default([]),
   })
   .refine((p) => !!p.performer_id !== !!p.name, {
@@ -57,7 +58,7 @@ const participant = z
 export const payloads = {
   events: z.object({
     name: title,
-    event_date: z.iso.date(),
+    event_date: z.iso.date().nullable(),
     category: title,
     venue: short,
     description: optionalText,
@@ -95,6 +96,7 @@ export const payloads = {
 };
 export type Option = { id: string; name: string; date?: string };
 export type Credit = {
+  crew_label?: string;
   performer_id?: string;
   name: string;
   instrument: string;
@@ -155,7 +157,7 @@ export function payload(entity: Entity, d: Draft) {
     case "events":
       return {
         ...base,
-        event_date: d.event_date,
+        event_date: d.event_date || null,
         venue: d.venue,
         category: d.category,
         description: d.description,
@@ -185,6 +187,7 @@ export function payload(entity: Entity, d: Draft) {
             ? { performer_id: c.performer_id }
             : { name: c.name, departments: [d.department] }),
           instrument: c.instrument || null,
+          crew_label: c.crew_label || null,
           role_ids: c.roles.map((r) => r.id),
         })),
       };
