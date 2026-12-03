@@ -115,3 +115,27 @@
 .public-site .motion-tabs .department-indicator{position:absolute;inset:0 auto 0 0;width:50%;background:var(--accent);transition:transform .28s var(--motion-ease);pointer-events:none}
 .public-site .motion-tabs[data-selected=dance] .department-indicator{transform:translateX(100%)}
 .public-site .motion-tabs[data-selected=music] a:first-of-type,.public-site .motion-tabs[data-selected=dance] a:last-of-type{color:#171a12}
+
+/* Homepage concert poster: typography moves; photography stays composed. */
+.public-site .pub-opening .concert-headline{animation:none;isolation:isolate}
+.concert-headline .concert-beat{display:inline-block}
+.pub-opening .concert-headline>.concert-first{color:var(--ink)}
+.pub-opening .concert-headline>.concert-own{color:var(--muted)}
+.concert-headline .concert-noise{position:relative;white-space:nowrap}
+.concert-noise .concert-solid{position:relative;z-index:1}
+.concert-noise .concert-echo{position:absolute;inset:0;color:transparent;-webkit-text-stroke:1px var(--accent);transform:translate(var(--echo-x,0px),var(--echo-y,0px));opacity:.65;pointer-events:none}
+.pub-home .pub-collection .collection-title{font:inherit;letter-spacing:inherit}
+.pub-home .pub-collection h3 svg{transition:transform .25s var(--motion-ease)}
+.pub-home .pub-collection:focus-visible{outline-offset:6px}
+@media(hover:hover) and (pointer:fine){
+ .pub-home .pub-collection .collection-title{color:transparent;-webkit-text-stroke:1px #fff;transition:color .25s ease}
+ .pub-home .pub-collection:is(:hover,:focus-visible) .collection-title{color:#fff}
+ .pub-home .pub-collection:is(:hover,:focus-visible) h3 svg{transform:translate(4px,-4px)}
+ .pub-home .pub-collection:hover img{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .concert-noise .concert-echo{display:none}
+ .pub-home .pub-collection .collection-title{color:#fff;-webkit-text-stroke:0}
+ .pub-home .pub-collection h3 svg{transform:none!important}
+}
+@media(forced-colors:active){.concert-noise .concert-echo{display:none}.pub-home .pub-collection .collection-title{color:LinkText;-webkit-text-stroke:0}}
