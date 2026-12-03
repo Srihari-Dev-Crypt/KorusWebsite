@@ -51,3 +51,51 @@
 .performance-group a:hover,.performance-credits a:hover{text-decoration:underline}
 .performance-group summary:focus-visible{outline:2px solid currentColor;outline-offset:4px}
 @media(max-width:600px){.performance-group summary{align-items:flex-start}.performance-group summary>span:last-child{max-width:7rem}.performance-events{margin-top:3rem}}
+
+/* Editorial reading rhythm; concert lettering remains on landmark titles. */
+.public-site{--motion-ease:cubic-bezier(.22,1,.36,1);font-size:16px;line-height:1.6}
+.public-site :is(h1,h2,h3){text-wrap:balance}
+.public-site :is(.pub-opening h1,.pub-page-heading h1,.ar-hero h1,.members-heading h1){line-height:.98;letter-spacing:-.018em}
+.public-site :is(.pub-section h2,.pub-collective h2){font:600 clamp(32px,3.5vw,54px)/1.12 var(--font);letter-spacing:-.045em}
+.public-site :is(.pub-performance-card h3,.pub-event-row h3,.visual-records .ar-record-name strong){font:600 clamp(22px,2.1vw,30px)/1.23 var(--font);letter-spacing:-.035em}
+.public-site .pub-performance-card h3{margin:28px 0 14px}
+.public-site .pub-performance-card p{font-size:14px;line-height:1.65}
+.public-site :is(.ar-panel-head h2,.performance-event h2){font:600 clamp(25px,3vw,42px)/1.18 var(--font);letter-spacing:-.04em}
+.public-site .performance-event h2{max-width:28ch}
+.public-site .ar-profile h1{font:600 clamp(32px,4.5vw,62px)/1.1 var(--font);letter-spacing:-.04em;overflow-wrap:anywhere}
+.public-site :is(.pub-opening-bottom>p,.ar-hero p,.pub-page-heading>p:last-child){font-size:clamp(15px,1.2vw,18px);line-height:1.65;max-width:60ch}
+.public-site :is(.pub-kicker,.ar-kicker){font-size:11px;font-weight:600;letter-spacing:.16em;line-height:1.6}
+.public-site :is(.pub-nav a,.pub-signin,.pub-text-link,.pub-button,.pub-footer nav){font-size:14px}
+.public-site :is(.ar-record-name strong,.performance-group summary strong){font-family:var(--font);font-weight:600;letter-spacing:-.02em;line-height:1.35}
+.public-site .performance-group summary strong{font-size:22px}
+.public-site :is(.performance-member-list,.performance-credits ul){font-size:15px;line-height:1.8;gap:.55rem 1.5rem}
+.public-site .performance-group-body h3{font:600 12px/1.5 var(--font);text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin:1.8rem 0 .85rem}
+.public-site .performance-set-list{line-height:1.65;gap:1.25rem}
+.public-site .performance-set-list p{font-size:14px;max-width:70ch;line-height:1.7}
+.public-site .pub-collective-copy nav strong{font:600 23px/1.3 var(--font);letter-spacing:-.025em}
+.public-site :is(a,button,summary):focus-visible{outline:2px solid var(--accent);outline-offset:5px}
+.public-site .pub-department-nav a{min-height:48px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px}
+.public-site .performance-group summary{list-style:none;position:relative;padding-right:30px;transition:color .2s,background .2s}
+.public-site .performance-group summary::-webkit-details-marker{display:none}
+.public-site .performance-group summary::after{content:'+';position:absolute;right:2px;top:50%;font:400 24px/1 var(--font);transform:translateY(-50%);color:var(--accent)}
+.public-site .performance-group[open] summary::after{content:'−'}
+.public-site .performance-group[open] summary strong{color:var(--accent)}
+.public-site .pub-button svg,.public-site .pub-text-link svg,.public-site .pub-signin svg{transition:transform .25s var(--motion-ease)}
+@media(hover:hover){
+ .public-site :is(.pub-button,.pub-text-link,.pub-signin):hover svg{transform:translateX(3px)}
+ .public-site .performance-group summary:hover strong{color:var(--accent)}
+}
+@keyframes korus-type-enter{from{opacity:.35;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:no-preference){
+ .public-site :is(.pub-opening h1,.pub-page-heading h1,.ar-hero h1,.members-heading h1){animation:korus-type-enter .5s var(--motion-ease) both}
+ .public-site .performance-group[open] .performance-group-body{animation:korus-type-enter .25s var(--motion-ease)}
+ .public-site .pub-menu-dialog[open]{animation:korus-type-enter .25s var(--motion-ease)}
+}
+@media(max-width:600px){
+ .public-site .performance-group summary strong{font-size:20px}
+ .public-site .performance-group summary>span:last-child{font-size:12px;max-width:7.5rem;line-height:1.5}
+ .public-site .pub-section h2,.public-site .pub-collective h2{font-size:34px}
+ .public-site .pub-opening .pub-kicker{font-size:10px;letter-spacing:.12em}
+ .public-site .ar-panel-head{gap:18px;flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){.public-site *,.public-site *::before,.public-site *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
