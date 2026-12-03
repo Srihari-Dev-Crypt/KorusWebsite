@@ -101,3 +101,17 @@
 @media(prefers-reduced-motion:reduce){.public-site *,.public-site *::before,.public-site *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 .public-site .pub-credit{margin:24px 0 0;text-align:center;font-size:13px;line-height:1.6;color:var(--muted);letter-spacing:0}
+
+/* Native disclosure animation gracefully falls back to instant expansion. */
+@media(prefers-reduced-motion:no-preference){
+ @supports (interpolate-size:allow-keywords){
+  .public-site .performance-group{interpolate-size:allow-keywords}
+  .public-site .performance-group::details-content{height:0;overflow:clip;transition:height .28s var(--motion-ease),content-visibility .28s allow-discrete}
+  .public-site .performance-group[open]::details-content{height:auto}
+ }
+}
+.public-site .motion-tabs{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:0;width:260px;max-width:100%;isolation:isolate;border:1px solid var(--line)}
+.public-site .motion-tabs a{position:relative;border:0;background:transparent;color:var(--ink);z-index:1}
+.public-site .motion-tabs .department-indicator{position:absolute;inset:0 auto 0 0;width:50%;background:var(--accent);transition:transform .28s var(--motion-ease);pointer-events:none}
+.public-site .motion-tabs[data-selected=dance] .department-indicator{transform:translateX(100%)}
+.public-site .motion-tabs[data-selected=music] a:first-of-type,.public-site .motion-tabs[data-selected=dance] a:last-of-type{color:#171a12}
