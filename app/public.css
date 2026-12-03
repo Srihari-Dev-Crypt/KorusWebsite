@@ -99,3 +99,5 @@
  .public-site .ar-panel-head{gap:18px;flex-wrap:wrap}
 }
 @media(prefers-reduced-motion:reduce){.public-site *,.public-site *::before,.public-site *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.public-site .pub-credit{margin:24px 0 0;text-align:center;font-size:13px;line-height:1.6;color:var(--muted);letter-spacing:0}
