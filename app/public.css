@@ -139,3 +139,42 @@
  .pub-home .pub-collection h3 svg{transform:none!important}
 }
 @media(forced-colors:active){.concert-noise .concert-echo{display:none}.pub-home .pub-collection .collection-title{color:LinkText;-webkit-text-stroke:0}}
+
+/* Signature concert navigation. Fixed space prevents scroll compaction moving content. */
+.pub-header-space{height:106px}
+.public-site .pub-header{position:fixed;inset:0 0 auto;height:106px;padding-inline:5vw;background:#151615;transition:height .28s var(--motion-ease);box-shadow:0 8px 25px #0001}
+.public-site .pub-header[data-compact=true]{height:76px}
+.public-site .pub-nav{gap:clamp(22px,2.5vw,46px)}
+.public-site .pub-nav a{position:relative;display:flex;gap:8px;align-items:baseline;border:0;padding:14px 0;color:var(--muted);font:600 clamp(20px,1.8vw,27px)/1.15 var(--display);text-transform:uppercase;letter-spacing:.025em}
+.pub-nav a small{font:500 9px/1 var(--font);color:var(--muted);align-self:flex-start;margin-top:3px}
+.public-site .pub-nav a::after{content:'';position:absolute;bottom:4px;left:0;right:0;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .25s var(--motion-ease)}
+.public-site .pub-nav a:is(:hover,:focus-visible,[aria-current=page]){color:var(--ink)}
+.public-site .pub-nav a[aria-current=page]::after{transform:scaleX(1)}
+.public-site .pub-nav a[aria-current=page] small{color:var(--accent)}
+.pub-nav .nav-arrow{display:none}
+.letter-swap{display:inline-block;white-space:nowrap}
+.letter-window{display:inline-block;height:1.15em;overflow:hidden;vertical-align:bottom}
+.letter-track{display:flex;flex-direction:column;line-height:1.15}
+.letter-track>span{display:block;height:1.15em}
+.public-site .pub-signin{min-height:44px;padding-left:20px;border-left:1px solid var(--line)}
+.public-site .pub-menu{width:auto;min-height:44px;padding:0 12px;gap:9px;font:600 13px var(--font);text-transform:uppercase;letter-spacing:.06em}
+.public-site .pub-menu-dialog{inset:0;margin:0;width:100%;max-width:none;height:100dvh;max-height:none;border:0;background:#151615;color:var(--ink);overflow:auto;overscroll-behavior:contain}
+.public-site .pub-menu-dialog::backdrop{background:#151615}
+.public-site .pub-menu-dialog>.concert-menu-inner{padding:max(24px,env(safe-area-inset-top)) 6vw max(24px,env(safe-area-inset-bottom));min-height:100%;display:flex;flex-direction:column}
+.public-site .pub-menu-dialog button{float:none;min-height:44px;display:flex;align-items:center;gap:10px;color:var(--ink);font-size:14px}
+.concert-menu-top{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-bottom:30px;border-bottom:1px solid var(--line)}
+.public-site .pub-menu-dialog nav{padding:20px 0;display:grid;margin-block:auto}
+.public-site .pub-menu-dialog nav a{display:flex;align-items:center;gap:18px;font:600 clamp(36px,10vw,76px)/1.15 var(--display);text-transform:uppercase;letter-spacing:-.015em;padding:18px 0;border-bottom:1px solid var(--line)}
+.pub-menu-dialog nav small{font:500 11px/1 var(--font);color:var(--muted);letter-spacing:0}
+.pub-menu-dialog .nav-arrow{margin-left:auto;width:28px;height:28px;flex-shrink:0}
+.pub-menu-dialog nav a[aria-current=page]{color:var(--accent)}
+.concert-menu-bottom{display:flex;justify-content:space-between;gap:16px;padding-top:24px}
+.concert-menu-bottom a{display:flex;gap:10px;align-items:center;min-height:44px}
+.concert-menu-caption{font-size:9px;letter-spacing:.14em;color:var(--muted);margin:28px 0 0}
+.public-site :is([id],a,button,input,summary){scroll-margin-top:120px}
+@media(min-width:961px){.public-site .pub-nav{display:flex}.public-site .pub-signin{display:flex}.public-site .pub-menu{display:none}}
+@media(max-width:960px){.pub-header-space{height:86px}.public-site .pub-header{height:86px;gap:14px}.public-site .pub-header[data-compact=true]{height:70px}.public-site .pub-nav,.public-site .pub-signin{display:none}.public-site .pub-menu{display:flex;align-items:center;justify-content:center}.public-site .pub-actions{gap:8px}.public-site .pub-brand strong{font-size:30px}.public-site .pub-brand strong span{font-size:7px;letter-spacing:1px}}
+@media(max-width:380px){.public-site .pub-brand strong span{display:none}.public-site .pub-brand img{width:32px;height:32px}.public-site .pub-brand strong{font-size:27px}.public-site .pub-menu-dialog nav a{font-size:36px;gap:12px}}
+@media(prefers-reduced-motion:no-preference){.public-site .pub-menu-dialog[open]{animation:none}.pub-menu-dialog[open] nav a{animation:korus-menu-enter .4s var(--motion-ease) both}.pub-menu-dialog[open] nav a:nth-child(2){animation-delay:.045s}.pub-menu-dialog[open] nav a:nth-child(3){animation-delay:.09s}.pub-menu-dialog[open] nav a:nth-child(4){animation-delay:.135s}}
+@keyframes korus-menu-enter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(forced-colors:active){.public-site .pub-nav a[aria-current=page]{border-bottom:2px solid LinkText}.pub-menu-dialog nav a[aria-current=page]{text-decoration:underline}}
