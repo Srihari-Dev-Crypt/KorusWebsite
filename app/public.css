@@ -178,3 +178,27 @@
 @media(prefers-reduced-motion:no-preference){.public-site .pub-menu-dialog[open]{animation:none}.pub-menu-dialog[open] nav a{animation:korus-menu-enter .4s var(--motion-ease) both}.pub-menu-dialog[open] nav a:nth-child(2){animation-delay:.045s}.pub-menu-dialog[open] nav a:nth-child(3){animation-delay:.09s}.pub-menu-dialog[open] nav a:nth-child(4){animation-delay:.135s}}
 @keyframes korus-menu-enter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @media(forced-colors:active){.public-site .pub-nav a[aria-current=page]{border-bottom:2px solid LinkText}.pub-menu-dialog nav a[aria-current=page]{text-decoration:underline}}
+
+/* Recruitment: a backstage pass, with a perforated ticket stub. */
+.recruitment-dialog{border:0;padding:0;background:transparent;color:#151612;width:min(680px,calc(100vw - 32px));max-height:90dvh;overflow:auto;margin:auto;box-shadow:0 30px 120px #0009}
+.recruitment-dialog::backdrop{background:rgb(5 7 5 / .78);backdrop-filter:blur(6px)}
+.recruitment-dialog[open]{animation:pass-enter .28s ease-out}
+.recruitment-pass{background:#e8edbb;font-family:var(--font),sans-serif;text-align:left}
+.recruitment-pass-top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 28px;border-bottom:1px solid #15161240;font-size:11px;letter-spacing:.12em;font-weight:700}
+.recruitment-pass button{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;cursor:pointer;color:inherit;font:inherit}
+.recruitment-pass-top button{background:transparent;border:0;letter-spacing:0}
+.recruitment-pass-body{padding:40px 36px 48px}
+.recruitment-stamp{display:inline-block;padding:8px 12px;border:1px solid currentColor;font-size:11px;font-weight:700;letter-spacing:.16em;transform:rotate(-3deg);margin-bottom:26px}
+.recruitment-pass h2{font-family:var(--display),sans-serif;font-size:clamp(46px,8vw,82px);font-weight:700;line-height:.94;letter-spacing:-.015em;margin:0;max-width:560px;overflow-wrap:anywhere}
+.recruitment-pass-body p{margin:24px 0 0;font-size:17px;line-height:1.6;max-width:440px;white-space:pre-line}
+.recruitment-pass-stub{position:relative;display:flex;justify-content:space-between;align-items:center;gap:20px;border-top:2px dashed #15161260;padding:24px 36px;background:#d3e754}
+.recruitment-pass-stub>span{font-size:11px;font-weight:700;letter-spacing:.1em;line-height:1.6}
+.recruitment-pass-stub button{background:#151612;color:#f2f3e8;border:0;padding:12px 18px;font-size:14px}
+.recruitment-pass button:focus-visible,.recruitment-entry:focus-visible{outline:3px solid #717f16;outline-offset:3px}
+.recruitment-entry{display:inline-flex;align-items:center;gap:8px;background:transparent;border:1px solid #d3e75480;color:#d3e754;padding:10px 12px;min-height:44px;cursor:pointer;font:inherit;font-size:12px}
+@keyframes pass-enter{from{opacity:0;transform:translateY(16px) rotate(-1deg)}to{opacity:1;transform:none}}
+@media(max-width:1200px) and (min-width:961px){.desktop-recruitment{font-size:11px;padding:8px}.pub-header .pub-nav{gap:16px}.pub-header .pub-actions{gap:12px}}
+@media(max-width:960px){.desktop-recruitment{display:none}}
+@media(max-width:480px){.recruitment-pass-top{padding:12px 20px;font-size:9px}.recruitment-pass-body{padding:28px 24px 32px}.recruitment-pass-stub{padding:20px 24px;align-items:stretch;flex-direction:column}.recruitment-pass-body p{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.recruitment-dialog[open]{animation:none}}
+.recruitment-editor{display:grid;gap:24px}.recruitment-editor .ka-box{padding:24px}.recruitment-editor label{display:block;margin:16px 0 8px}.recruitment-editor input:not([type=checkbox]),.recruitment-editor textarea{display:block;width:100%;padding:12px;background:#181a18;color:#f5f5ef;border:1px solid #555}.recruitment-editor-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}.recruitment-editor-actions button{padding:12px 18px;min-height:44px;cursor:pointer}.recruitment-editor-actions button:disabled{opacity:.45;cursor:not-allowed}.recruitment-editor .recruitment-check{display:flex;gap:12px;align-items:center}

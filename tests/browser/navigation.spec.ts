@@ -1,4 +1,6 @@
 import {test,expect} from '@playwright/test';
+// Navigation is tested independently; recruitment lifecycle has its own suite.
+test.beforeEach(async({page})=>{await page.route('**/api/recruitment',r=>r.fulfill({json:{announcement:null}}))});
 
 test('desktop navigation stays pinned and preserves nested route state',async({page})=>{
  await page.setViewportSize({width:1440,height:900});
