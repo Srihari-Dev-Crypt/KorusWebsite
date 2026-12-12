@@ -1,0 +1,14 @@
+.crew-book {padding:clamp(32px,5vw,84px) 5vw 90px}
+.crew-book header,.crew-book nav {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:24px}
+.crew-book h1 {font:800 clamp(78px,10vw,155px)/.95 var(--display);margin:0}
+.crew-book nav a {padding:13px 0;border-bottom:1px solid var(--line);font-size:14px}
+.crew-book nav a:hover,.crew-book strong {color:var(--accent)}
+.crew-book h2 {font:700 46px/1 var(--display);margin:52px 0 24px}
+.crew-cards {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+.crew-cards article {display:flex;gap:clamp(16px,2vw,32px);padding:clamp(18px,2.5vw,38px);background:var(--panel);border:1px solid var(--line);overflow-wrap:anywhere}
+.crew-mark {width:clamp(64px,9vw,120px);aspect-ratio:1;align-self:flex-start;flex:none;display:grid;place-items:center;background:var(--selected);color:var(--accent);font:700 clamp(24px,3vw,42px) var(--display);border-radius:50%}
+.crew-mark:has(img) {background:transparent}
+.crew-mark img {width:100%;height:100%;object-fit:contain}
+.crew-cards h3 {font:700 clamp(26px,2.4vw,38px)/1.05 var(--display);margin:0}
+.crew-cards p {color:var(--muted);white-space:pre-line;font-size:15px;line-height:1.5;margin:10px 0 0}
+.crew-cards strong {display:block;margin-top:24px;text-transform:uppercase;font-size:11px;letter-spacing:.13em}

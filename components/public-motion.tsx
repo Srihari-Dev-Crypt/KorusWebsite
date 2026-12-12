@@ -1,9 +1,12 @@
 'use client';
+import {useEntrance} from './site-entrance';
 import {useEffect} from 'react';
 
 /** Progressive enhancement: server-rendered content is always visible and usable. */
 export function PublicMotion(){
+ const {ready}=useEntrance();
  useEffect(()=>{
+  if(!ready)return;
   const root=document.querySelector('.public-site');
   if(!root)return;
   const preference=matchMedia('(prefers-reduced-motion: reduce)');
@@ -29,6 +32,6 @@ export function PublicMotion(){
   const cancel=()=>{if(preference.matches){animations.forEach(a=>a.cancel());animations.clear()}};
   preference.addEventListener('change',cancel);
   return()=>{observer.disconnect();changes.disconnect();preference.removeEventListener('change',cancel);animations.forEach(a=>a.cancel())};
- },[]);
+ },[ready]);
  return null;
 }

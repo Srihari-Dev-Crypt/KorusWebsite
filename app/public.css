@@ -202,3 +202,11 @@
 @media(max-width:480px){.recruitment-pass-top{padding:12px 20px;font-size:9px}.recruitment-pass-body{padding:28px 24px 32px}.recruitment-pass-stub{padding:20px 24px;align-items:stretch;flex-direction:column}.recruitment-pass-body p{font-size:15px}}
 @media(prefers-reduced-motion:reduce){.recruitment-dialog[open]{animation:none}}
 .recruitment-editor{display:grid;gap:24px}.recruitment-editor .ka-box{padding:24px}.recruitment-editor label{display:block;margin:16px 0 8px}.recruitment-editor input:not([type=checkbox]),.recruitment-editor textarea{display:block;width:100%;padding:12px;background:#181a18;color:#f5f5ef;border:1px solid #555}.recruitment-editor-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}.recruitment-editor-actions button{padding:12px 18px;min-height:44px;cursor:pointer}.recruitment-editor-actions button:disabled{opacity:.45;cursor:not-allowed}.recruitment-editor .recruitment-check{display:flex;gap:12px;align-items:center}
+
+@media(min-width:961px) and (max-width:1350px){
+  .public-site .pub-nav{gap:1.3vw}
+  .public-site .pub-nav a{font-size:clamp(16px,1.65vw,22px);gap:4px}
+  .public-site .pub-header{padding-inline:3vw;gap:12px}
+  .public-site .pub-actions{gap:10px}
+  .public-site .pub-brand strong span{display:none}
+}

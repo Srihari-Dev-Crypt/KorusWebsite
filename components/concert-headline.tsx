@@ -1,10 +1,13 @@
 'use client';
+import {useEntrance} from './site-entrance';
 import {useEffect,useRef} from 'react';
 
 let entrancePlayed=false;
 export function ConcertHeadline(){
  const heading=useRef<HTMLHeadingElement>(null);
+ const {ready}=useEntrance();
  useEffect(()=>{
+  if(!ready)return;
   const el=heading.current;if(!el)return;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const pointer=matchMedia('(hover: hover) and (pointer: fine)');
@@ -26,6 +29,6 @@ export function ConcertHeadline(){
   el.addEventListener('pointermove',move);el.addEventListener('pointerleave',reset);
   reduced.addEventListener('change',preference);pointer.addEventListener('change',reset);
   return()=>{reset();animations.forEach(a=>a.cancel());el.removeEventListener('pointermove',move);el.removeEventListener('pointerleave',reset);reduced.removeEventListener('change',preference);pointer.removeEventListener('change',reset)};
- },[]);
+ },[ready]);
  return <h1 ref={heading} className="concert-headline" aria-label="We make our own noise."><span className="concert-beat concert-first" aria-hidden="true">WE MAKE</span><br/><span className="concert-beat concert-own" aria-hidden="true">OUR OWN</span>{' '}<em className="concert-beat concert-noise" aria-hidden="true"><span className="concert-echo">NOISE.</span><span className="concert-solid">NOISE.</span></em></h1>;
 }

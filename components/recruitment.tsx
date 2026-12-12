@@ -1,4 +1,5 @@
 'use client';
+import {useEntrance} from './site-entrance';
 import {useEffect,useRef,useState} from 'react';
 import {usePathname} from 'next/navigation';
 import {RecruitmentPass} from './recruitment-pass';
@@ -6,6 +7,7 @@ type Announcement={headline:string;body:string;announcement_version:number};
 const dismissed=new Set<number>();
 const key=(v:number)=>`korus-recruitment-dismissed-${v}`;
 export function Recruitment(){
+ const {recruitmentReady}=useEntrance();
  const path=usePathname(),dialog=useRef<HTMLDialogElement>(null),current=useRef<Announcement|null>(null);
  const [announcement,setAnnouncement]=useState<Announcement|null>(null);
  const eligible=!/^\/(login|auth|admin|unauthorized)(\/|$)/.test(path);
@@ -25,7 +27,7 @@ export function Recruitment(){
   dialog.current.showModal();
  }
  useEffect(()=>{
-  if(!eligible)return;
+  if(!eligible||!recruitmentReady)return;
   let alive=true,lastVersion:number|undefined,request=0;const controller=new AbortController();
   async function refresh(){const sequence=++request;try{
    const res=await fetch('/api/recruitment',{cache:'no-store',signal:controller.signal});if(!res.ok)return;
@@ -41,7 +43,7 @@ export function Recruitment(){
   void refresh();const timer=setInterval(()=>{if(document.visibilityState==='visible')void refresh()},30000);
   window.addEventListener('korus:archive-change',refresh);window.addEventListener('korus:recruitment-open',manual);window.addEventListener('korus:modal-opening',close);window.addEventListener('storage',storage);document.addEventListener('visibilitychange',visible);
   return()=>{alive=false;controller.abort();clearInterval(timer);dialog.current?.close();unlock.current?.();unlock.current=null;window.dispatchEvent(new CustomEvent('korus:recruitment-state',{detail:false}));window.removeEventListener('korus:archive-change',refresh);window.removeEventListener('korus:recruitment-open',manual);window.removeEventListener('korus:modal-opening',close);window.removeEventListener('storage',storage);document.removeEventListener('visibilitychange',visible)};
- },[path,eligible]);
+ },[path,eligible,recruitmentReady]);
  if(!eligible)return null;
  return <dialog ref={dialog} className="recruitment-dialog" aria-labelledby="recruitment-heading" onCancel={e=>{e.preventDefault();close()}}>{announcement&&<RecruitmentPass headline={announcement.headline} body={announcement.body} onClose={close}/>}</dialog>;
 }
