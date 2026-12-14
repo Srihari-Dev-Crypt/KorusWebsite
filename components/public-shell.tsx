@@ -9,7 +9,7 @@ import {RandomLetterSwap} from './ui/random-letter-swap';
 import {PublicMotion} from './public-motion';
 import {SiteEntrance} from './site-entrance';
 import {Recruitment} from './recruitment';
-const links=[['Home','/'],['Performances','/performances'],['Events','/events'],['Members','/members'],['Crews','/our-crews']];
+const links=[['Home','/'],['Performances','/performances'],['Events','/events'],['Members','/members'],['Crews','/our-crews'],['Gallery','/gallery']];
 export function PublicShell({children}:{children:React.ReactNode}){
  const path=usePathname(),dialog=useRef<HTMLDialogElement>(null),header=useRef<HTMLElement>(null);
  const [compact,setCompact]=useState(false),[menuOpen,setMenuOpen]=useState(false);
@@ -21,7 +21,7 @@ export function PublicShell({children}:{children:React.ReactNode}){
  useEffect(()=>{
   const update=()=>setCompact(previous=>previous?window.scrollY>24:window.scrollY>80);
   update();window.addEventListener('scroll',update,{passive:true});
-  const desktop=matchMedia('(min-width: 961px)');
+  const desktop=matchMedia('(min-width: 1151px)');
   const resize=()=>{if(desktop.matches){dialog.current?.close();setMenuOpen(false)}};
   desktop.addEventListener('change',resize);
   return()=>{window.removeEventListener('scroll',update);desktop.removeEventListener('change',resize)};
@@ -39,6 +39,6 @@ export function PublicShell({children}:{children:React.ReactNode}){
  <div className="concert-menu-inner"><div className="concert-menu-top"><span className="pub-kicker">KORUS / EXPLORE</span><button autoFocus aria-label="Close menu" onClick={closeMenu}>Close <X size={22}/></button></div>
  <nav aria-label="Mobile navigation">{nav()}</nav>{recruiting&&<button className="recruitment-entry" onClick={openRecruitment}>Recruitment · Coming soon <ArrowUpRight size={18}/></button>}
  <div className="concert-menu-bottom"><button onClick={()=>{closeMenu();header.current?.querySelector<HTMLButtonElement>('.search-trigger')?.click()}}><Search size={18}/> Search archive</button><Link href="/login" onClick={closeMenu}>Sign in <ArrowUpRight size={18}/></Link></div><p className="concert-menu-caption">SOUND, MOVEMENT & EVERYTHING BETWEEN.</p></div>
- </dialog><main className="pub-main" id="main">{children}</main><footer className="pub-footer"><div className="pub-footer-top"><div><p className="pub-kicker">THE MUSIC & DANCE SOCIETY · KIIT</p><Link href="/" className="pub-wordmark">KORUS</Link><p>Every artist. Every stage. Every moment.</p></div><nav aria-label="Footer navigation"><Link href="/performances">Performances</Link><Link href="/members">Members & crews</Link><Link href="/events">Events</Link><Link href="/performers">Performer archive</Link><Link href="/songs">Song archive</Link><Link href="/crews">Crew history</Link><Link href="/analytics">Archive insights</Link><Link href="/admin">Administrator access</Link></nav></div><div className="pub-footer-bottom"><span>KORUS · SOUND, MOVEMENT & EVERYTHING BETWEEN.</span><ArchiveSync/></div><p className="pub-credit">Made with ❤️ by KORUS PR.</p></footer></div></SiteEntrance>
+ </dialog><main className="pub-main" id="main">{children}</main><footer className="pub-footer"><div className="pub-footer-top"><div><p className="pub-kicker">THE MUSIC & DANCE SOCIETY · KIIT</p><Link href="/" className="pub-wordmark">KORUS</Link><p>Every artist. Every stage. Every moment.</p></div><nav aria-label="Footer navigation"><Link href="/performances">Performances</Link><Link href="/members">Members & crews</Link><Link href="/events">Events</Link><Link href="/performers">Performer archive</Link><Link prefetch={false} href="/gallery">Gallery</Link><Link href="/songs">Song archive</Link><Link href="/crews">Crew history</Link><Link href="/analytics">Archive insights</Link><Link href="/admin">Administrator access</Link></nav></div><div className="pub-footer-bottom"><span>KORUS · SOUND, MOVEMENT & EVERYTHING BETWEEN.</span><ArchiveSync/></div><p className="pub-credit">Made with ❤️ by KORUS PR.</p></footer></div></SiteEntrance>
 }
 

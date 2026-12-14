@@ -172,8 +172,8 @@
 .concert-menu-bottom a{display:flex;gap:10px;align-items:center;min-height:44px}
 .concert-menu-caption{font-size:9px;letter-spacing:.14em;color:var(--muted);margin:28px 0 0}
 .public-site :is([id],a,button,input,summary){scroll-margin-top:120px}
-@media(min-width:961px){.public-site .pub-nav{display:flex}.public-site .pub-signin{display:flex}.public-site .pub-menu{display:none}}
-@media(max-width:960px){.pub-header-space{height:86px}.public-site .pub-header{height:86px;gap:14px}.public-site .pub-header[data-compact=true]{height:70px}.public-site .pub-nav,.public-site .pub-signin{display:none}.public-site .pub-menu{display:flex;align-items:center;justify-content:center}.public-site .pub-actions{gap:8px}.public-site .pub-brand strong{font-size:30px}.public-site .pub-brand strong span{font-size:7px;letter-spacing:1px}}
+@media(min-width:1151px){.public-site .pub-nav{display:flex}.public-site .pub-signin{display:flex}.public-site .pub-menu{display:none}}
+@media(max-width:1150px){.pub-header-space{height:86px}.public-site .pub-header{height:86px;gap:14px}.public-site .pub-header[data-compact=true]{height:70px}.public-site .pub-nav,.public-site .pub-signin{display:none}.public-site .pub-menu{display:flex;align-items:center;justify-content:center}.public-site .pub-actions{gap:8px}.public-site .pub-brand strong{font-size:30px}.public-site .pub-brand strong span{font-size:7px;letter-spacing:1px}}
 @media(max-width:380px){.public-site .pub-brand strong span{display:none}.public-site .pub-brand img{width:32px;height:32px}.public-site .pub-brand strong{font-size:27px}.public-site .pub-menu-dialog nav a{font-size:36px;gap:12px}}
 @media(prefers-reduced-motion:no-preference){.public-site .pub-menu-dialog[open]{animation:none}.pub-menu-dialog[open] nav a{animation:korus-menu-enter .4s var(--motion-ease) both}.pub-menu-dialog[open] nav a:nth-child(2){animation-delay:.045s}.pub-menu-dialog[open] nav a:nth-child(3){animation-delay:.09s}.pub-menu-dialog[open] nav a:nth-child(4){animation-delay:.135s}}
 @keyframes korus-menu-enter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
@@ -197,13 +197,13 @@
 .recruitment-pass button:focus-visible,.recruitment-entry:focus-visible{outline:3px solid #717f16;outline-offset:3px}
 .recruitment-entry{display:inline-flex;align-items:center;gap:8px;background:transparent;border:1px solid #d3e75480;color:#d3e754;padding:10px 12px;min-height:44px;cursor:pointer;font:inherit;font-size:12px}
 @keyframes pass-enter{from{opacity:0;transform:translateY(16px) rotate(-1deg)}to{opacity:1;transform:none}}
-@media(max-width:1200px) and (min-width:961px){.desktop-recruitment{font-size:11px;padding:8px}.pub-header .pub-nav{gap:16px}.pub-header .pub-actions{gap:12px}}
-@media(max-width:960px){.desktop-recruitment{display:none}}
+@media(max-width:1200px) and (min-width:1151px){.desktop-recruitment{font-size:11px;padding:8px}.pub-header .pub-nav{gap:16px}.pub-header .pub-actions{gap:12px}}
+@media(max-width:1150px){.desktop-recruitment{display:none}}
 @media(max-width:480px){.recruitment-pass-top{padding:12px 20px;font-size:9px}.recruitment-pass-body{padding:28px 24px 32px}.recruitment-pass-stub{padding:20px 24px;align-items:stretch;flex-direction:column}.recruitment-pass-body p{font-size:15px}}
 @media(prefers-reduced-motion:reduce){.recruitment-dialog[open]{animation:none}}
 .recruitment-editor{display:grid;gap:24px}.recruitment-editor .ka-box{padding:24px}.recruitment-editor label{display:block;margin:16px 0 8px}.recruitment-editor input:not([type=checkbox]),.recruitment-editor textarea{display:block;width:100%;padding:12px;background:#181a18;color:#f5f5ef;border:1px solid #555}.recruitment-editor-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}.recruitment-editor-actions button{padding:12px 18px;min-height:44px;cursor:pointer}.recruitment-editor-actions button:disabled{opacity:.45;cursor:not-allowed}.recruitment-editor .recruitment-check{display:flex;gap:12px;align-items:center}
 
-@media(min-width:961px) and (max-width:1350px){
+@media(min-width:1151px) and (max-width:1350px){
   .public-site .pub-nav{gap:1.3vw}
   .public-site .pub-nav a{font-size:clamp(16px,1.65vw,22px);gap:4px}
   .public-site .pub-header{padding-inline:3vw;gap:12px}
