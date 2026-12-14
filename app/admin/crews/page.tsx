@@ -60,7 +60,7 @@ export default async function Editor({searchParams}:{searchParams:Promise<{statu
           <label className="grid gap-2">Department<select name="department" defaultValue={row.department}><option>Music</option><option>Dance</option></select></label>
           <label className="grid gap-2">Description<textarea name="description" rows={5} maxLength={1200} defaultValue={row.description}/></label>
           <label className="grid gap-2">Crew leads<textarea name="leads" maxLength={300} defaultValue={row.leads} placeholder="One name per line"/></label>
-          {row.logo && <><img width="90" src={row.logo} alt="Current logo"/><label><input type="checkbox" name="remove"/> Restore initials</label></>}
+          {row.logo && <><img width="90" src={row.logo} alt="Current logo"/>{row.logo.startsWith('data:') && <label><input type="checkbox" name="remove"/> Restore default logo or initials</label>}</>}
           <label className="grid gap-2">Logo (PNG, JPEG or WebP up to 145 KB)<input type="file" name="logo" accept="image/png,image/jpeg,image/webp"/></label>
           <button className="ka-button" type="submit">Save and publish</button>
         </fieldset>
