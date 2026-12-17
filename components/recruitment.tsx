@@ -5,12 +5,12 @@ import {usePathname} from 'next/navigation';
 import {RecruitmentPass} from './recruitment-pass';
 type Announcement={headline:string;body:string;announcement_version:number};
 const dismissed=new Set<number>();
-const key=(v:number)=>`korus-recruitment-dismissed-${v}`;
+const key=(v:number)=>`korus-recruitment-2026-open-dismissed-${v}`;
 export function Recruitment(){
  const {recruitmentReady}=useEntrance();
  const path=usePathname(),dialog=useRef<HTMLDialogElement>(null),current=useRef<Announcement|null>(null);
  const [announcement,setAnnouncement]=useState<Announcement|null>(null);
- const eligible=!/^\/(login|auth|admin|unauthorized|practice)(\/|$)/.test(path);
+ const eligible=!/^\/(login|auth|admin|unauthorized|practice|recruitment)(\/|$)/.test(path);
  const restore=useRef<HTMLElement|null>(null);
  const unlock=useRef<(()=>void)|null>(null);
  function close(){

@@ -1,0 +1,12 @@
+.korus-drive{max-width:1400px;margin:auto;padding:clamp(40px,6vw,96px) 6vw;display:grid;grid-template-columns:2fr 3fr;gap:6vw;align-items:start}
+.korus-drive header{position:sticky;top:140px}
+.korus-drive .pub-kicker{color:var(--accent);margin:0 0 18px}
+.korus-drive h1{font:800 clamp(46px,5.6vw,86px)/1.05 var(--display);text-transform:uppercase;margin:0}
+.korus-drive h1 span{display:block;color:var(--accent)}
+.drive-copy{font-size:clamp(16px,1.25vw,19px);line-height:1.7;max-width:68ch}
+.drive-copy p{margin:0 0 1.35em}
+.drive-copy>p:first-child{font-size:1.14em;line-height:1.55}
+.drive-register{border-top:1px solid #ffffff38;padding-top:1.5em}
+.drive-register a{display:inline-flex;align-items:center;justify-content:center;gap:28px;background:var(--accent);color:#151612;padding:14px 26px;font-weight:700;text-decoration:none}
+.drive-register a:is(:hover,:focus-visible){background:#f2f3e8}
+@media(max-width:850px){.korus-drive{display:block}.korus-drive header{position:static;margin-bottom:32px}.drive-copy{margin:auto}.drive-register a{width:100%;box-sizing:border-box}}

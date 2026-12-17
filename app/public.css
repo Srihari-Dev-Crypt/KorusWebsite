@@ -185,7 +185,7 @@
 .recruitment-dialog[open]{animation:pass-enter .28s ease-out}
 .recruitment-pass{background:#e8edbb;font-family:var(--font),sans-serif;text-align:left}
 .recruitment-pass-top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 28px;border-bottom:1px solid #15161240;font-size:11px;letter-spacing:.12em;font-weight:700}
-.recruitment-pass button{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;cursor:pointer;color:inherit;font:inherit}
+.recruitment-pass button,.recruitment-pass-stub a{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;cursor:pointer;color:inherit;font:inherit}
 .recruitment-pass-top button{background:transparent;border:0;letter-spacing:0}
 .recruitment-pass-body{padding:40px 36px 48px}
 .recruitment-stamp{display:inline-block;padding:8px 12px;border:1px solid currentColor;font-size:11px;font-weight:700;letter-spacing:.16em;transform:rotate(-3deg);margin-bottom:26px}
@@ -193,8 +193,8 @@
 .recruitment-pass-body p{margin:24px 0 0;font-size:17px;line-height:1.6;max-width:440px;white-space:pre-line}
 .recruitment-pass-stub{position:relative;display:flex;justify-content:space-between;align-items:center;gap:20px;border-top:2px dashed #15161260;padding:24px 36px;background:#d3e754}
 .recruitment-pass-stub>span{font-size:11px;font-weight:700;letter-spacing:.1em;line-height:1.6}
-.recruitment-pass-stub button{background:#151612;color:#f2f3e8;border:0;padding:12px 18px;font-size:14px}
-.recruitment-pass button:focus-visible,.recruitment-entry:focus-visible{outline:3px solid #717f16;outline-offset:3px}
+.recruitment-pass-stub a{text-decoration:none;background:#151612;color:#f2f3e8;border:0;padding:12px 18px;font-size:14px}
+.recruitment-pass a:focus-visible,.recruitment-pass button:focus-visible,.recruitment-entry:focus-visible{outline:3px solid #717f16;outline-offset:3px}
 .recruitment-entry{display:inline-flex;align-items:center;gap:8px;background:transparent;border:1px solid #d3e75480;color:#d3e754;padding:10px 12px;min-height:44px;cursor:pointer;font:inherit;font-size:12px}
 @keyframes pass-enter{from{opacity:0;transform:translateY(16px) rotate(-1deg)}to{opacity:1;transform:none}}
 @media(max-width:1200px) and (min-width:1151px){.desktop-recruitment{font-size:11px;padding:8px}.pub-header .pub-nav{gap:16px}.pub-header .pub-actions{gap:12px}}
