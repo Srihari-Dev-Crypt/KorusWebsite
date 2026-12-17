@@ -8,10 +8,11 @@ import {createClient} from '@/lib/supabase/client';
 export function ArchiveSync() {
   const router=useRouter();
   const pathname=usePathname();
+  const enabled=configured && !pathname.startsWith('/login') && !pathname.startsWith('/auth');
   const [state,setState]=useState(configured?'Connecting':'Offline archive');
   const [last,setLast]=useState<Date|null>(null);
   useEffect(()=>{
-    if (!configured || pathname.startsWith('/login') || pathname.startsWith('/auth')) return;
+    if (!enabled) return;
     const client=createClient();
     let active=true, connected=false;
     let pending:ReturnType<typeof setTimeout>;
@@ -52,7 +53,7 @@ export function ArchiveSync() {
       window.removeEventListener('offline',offline);
       document.removeEventListener('visibilitychange',visible);
     };
-  },[router,pathname]);
+  },[router,enabled]);
   return <div className="archive-sync" role="status" title={last?'Last synchronized '+last.toLocaleString():configured?'Connecting to the archive':'Supabase has not been configured'}>
     <Radio size={15} aria-hidden="true"/><span>{state}{last&&<small>Synced {last.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}</small>}</span>
   </div>;

@@ -24,7 +24,7 @@ export function LoginPanel({
   const [busy, setBusy] = useState(false);
   
   function go(path: string) {
-    window.location.replace(path);
+    window.location.replace(new URLSearchParams(location.search).get('next')==='practice'?'/practice':path);
   }
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();

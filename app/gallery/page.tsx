@@ -9,7 +9,7 @@ export default function Gallery(){
     <header>
       <div><p className="pub-kicker"><Camera size={18}/> KORUS PR / Photography</p>
       <h1>Gallery</h1></div>
-      <img src="/images/korus/community.webp" alt="" />
+      <img src="/images/korus/induction.webp" alt="KORUS dancers on stage at the Induction Ceremony" />
     </header>
     <p className="photo-caption">{albums.length} events · Each folder opens in Google Drive</p>
     {albums.map(({name,ids},index)=><article key={name}>

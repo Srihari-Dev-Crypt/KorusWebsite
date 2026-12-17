@@ -26,6 +26,7 @@ export default async function AdminLayout({
       <nav className="ka-tabs" aria-label="Administration">
         <Link href="/admin">Records</Link><Link href="/admin/members">Members</Link>
         <Link href="/admin/crews">Crew profiles</Link>
+        <Link href="/practice">Practice Hub</Link>
         <Link href="/admin/import">Import & export</Link>
         <Link href="/admin/logs">Activity log</Link>
         <Link href="/admin/trash">Trash</Link>

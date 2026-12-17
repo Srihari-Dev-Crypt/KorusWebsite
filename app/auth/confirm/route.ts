@@ -12,7 +12,7 @@ export async function GET(request: NextRequest) {
     const next = new URL(
       type === "recovery" || params.get("next") === "reset"
         ? "/login?step=reset"
-        : "/login",
+        : params.get('next')==='practice'?'/practice':"/login",
       request.url,
     );
     if (

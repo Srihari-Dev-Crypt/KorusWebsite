@@ -24,7 +24,7 @@ export async function Analytics({query}:{query:Query}) {
     <label>From<input type="date" name="from" defaultValue={valueOf(query,'from')}/></label><label>To<input type="date" name="to" defaultValue={valueOf(query,'to')}/></label>
     <label>Department<select name="department" defaultValue={filters.department_filter??''}><option value="">All departments</option><option value="music">Music</option><option value="dance">Dance</option></select></label>
     {fields.map((field,i)=><EntityFilter key={field.name+(selected[i]?.id??'')} {...field} initial={selected[i]}/>)}</div>
-    <div className="ar-filter-footer"><small>Date ranges override year and month. Selecting a month alone uses the current year.</small><Link href="/analytics">Reset</Link><button>Apply filters</button></div></form></details>
+    <div className="ar-filter-footer"><small>Date ranges override year and month. Selecting a month alone uses the current year.</small><Link prefetch={false} href="/analytics">Reset</Link><button>Apply filters</button></div></form></details>
     {invalid?<p className="ar-notice" role="alert">The end date must be on or after the start date.</p>:<>
     {!stats.available&&<p className="ar-notice">Analytics will be available when the archive database is connected.</p>}
     <dl className="ar-metrics">{[['Performances',stats.performances],['Performers',stats.performers],['Events',stats.events],['Dance crews',stats.crews]].map(([label,value])=><div key={label}><dt>{label}</dt><dd>{stats.available?value:'—'}</dd></div>)}</dl>

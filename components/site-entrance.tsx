@@ -5,9 +5,7 @@ import './site-entrance.css';
 
 const EntranceContext=createContext({ready:true,recruitmentReady:true});
 export const useEntrance=()=>useContext(EntranceContext);
-const photos=['guitar','dance','classical','stage','collective'];
-// Repeated frames are temporary until the curated collection arrives.
-const frames=[...photos,...photos,'collective','guitar','classical','stage','dance'];
+const frames=['guitar','crowd','bass','agomoni','flashmob','dance','friends','duet','classical','night','solo','collective','mic','mascot','stage'];
 const frameTimes=[0,240,460,660,840,1000,1140,1260,1360,1450,1530,1600,1660,1710,1760];
 const sessionKey='korus-entrance-v5';
 let visited=false;
@@ -30,7 +28,7 @@ export function SiteEntrance({children}:{children:ReactNode}){
   const released = () => !cover.current || getComputedStyle(cover.current).visibility === 'hidden';
   if(initialPath.current!=='/'||seen||reduced.matches||released()){complete();return}
   deadline=setTimeout(complete,700);
-  Promise.all(photos.map(name=>new Promise<void>((resolve,reject)=>{
+  Promise.all(frames.map(name=>new Promise<void>((resolve,reject)=>{
    const img=new Image();img.onload=()=>img.decode().then(resolve,reject);img.onerror=reject;img.src=`/images/entrance/${name}.webp`;
   }))).then(()=>{
    if(cancelled)return;

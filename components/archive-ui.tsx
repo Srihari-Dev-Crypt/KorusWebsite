@@ -22,11 +22,11 @@ export function Pager({path,page,total,query={}}:{path:string;page:number;total:
     return path+(params.size?'?'+params:'');
   };
   return <nav className="ar-pager" aria-label="Results pagination">
-    {page>1?<Link href={url(Math.min(pages,page-1))}><ChevronLeft size={16}/>Previous</Link>:<span/>}
+    {page>1?<Link prefetch={false} href={url(Math.min(pages,page-1))}><ChevronLeft size={16}/>Previous</Link>:<span/>}
     <span>Page {page} of {pages}</span>
-    {page<pages?<Link href={url(page+1)}>Next<ChevronRight size={16}/></Link>:<span/>}
+    {page<pages?<Link prefetch={false} href={url(page+1)}>Next<ChevronRight size={16}/></Link>:<span/>}
   </nav>;
 }
 export function DirectorySearch({section,q,department}:{section:Section;q:string;department?:'music'|'dance'}) {
-  return <form action={'/'+section} className="ar-search">{department&&<input type="hidden" name="department" value={department}/>}<Search aria-hidden="true" size={16}/><input aria-label={'Search '+sections[section].title.toLowerCase()} type="search" name="q" defaultValue={q} placeholder="Search by name…" maxLength={120}/><button>Search</button>{q&&<Link href={'/'+section+(department?'?department='+department:'')}>Clear</Link>}</form>;
+  return <form action={'/'+section} className="ar-search">{department&&<input type="hidden" name="department" value={department}/>}<Search aria-hidden="true" size={16}/><input aria-label={'Search '+sections[section].title.toLowerCase()} type="search" name="q" defaultValue={q} placeholder="Search by name…" maxLength={120}/><button>Search</button>{q&&<Link prefetch={false} href={'/'+section+(department?'?department='+department:'')}>Clear</Link>}</form>;
 }

@@ -8,15 +8,16 @@ async function save(form:FormData){
   'use server'
   const db=await requireAdmin()
   const parsed=z.object({
-    id:z.coerce.number().int().min(1).max(9),
+    id:z.coerce.number().int().min(1).max(13),
     revision:z.coerce.number().int().positive(),
-    department:z.enum(['Music','Dance']),
+    department:z.enum(['Music','Dance','PR']),
     name:z.string().trim().min(1).max(100),
     description:z.string().trim().max(1200),
     leads:z.string().trim().max(300)
   }).safeParse(Object.fromEntries(form))
   if(!parsed.success)redirect('/admin/crews?status=invalid')
   const {id,revision,...fields}=parsed.data
+  if((id>=10)!==(fields.department==='PR'))redirect('/admin/crews?status=invalid')
   const file=form.get('logo')
   let logo=form.has('remove')?'':undefined
   if(file instanceof File && file.size){
@@ -28,7 +29,7 @@ async function save(form:FormData){
     if(!type)redirect('/admin/crews?status=image')
     logo='data:image/'+type+';base64,'+bytes.toString('base64')
   }
-  const {data,error}=await db.from('crew_profiles').update({...fields,logo,revision:revision+1})
+  const {data,error}=await db.from(id>=10?'pr_domains':'crew_profiles').update({...fields,logo,revision:revision+1})
     .eq('id',id).eq('revision',revision).select('id').maybeSingle()
   if(error || !data)redirect('/admin/crews?status=retry')
   revalidatePath('/our-crews')
@@ -38,7 +39,7 @@ async function save(form:FormData){
 
 export default async function Editor({searchParams}:{searchParams:Promise<{status?:string}>}){
   await requireAdmin()
-  const {rows,online}=await profiles()
+  const {rows,online,prOnline}=await profiles()
   const {status}=await searchParams
   const notices:Record<string,string>={
     saved:'Crew profile published.',
@@ -47,17 +48,18 @@ export default async function Editor({searchParams}:{searchParams:Promise<{statu
     retry:'Could not save. Reload to check for another edit and try again.'
   }
   return <>
-    <header className="ka-heading"><h1>Crew profiles</h1></header>
+    <header className="ka-heading"><h1>Crew profiles and PR domains</h1></header>
     {!online && <p role="alert">Showing placeholders. Saving is unavailable until the crew database is connected.</p>}
+    {!prOnline && <p role="alert">PR editing is temporarily unavailable.</p>}
     {status && Object.hasOwn(notices,status) && <p role="status">{notices[status]}</p>}
     {rows.map(row=><details key={row.id} style={{padding:'20px 0',borderBottom:'1px solid var(--line)'}}>
       <summary style={{cursor:'pointer'}}>{row.department} · {row.name}</summary>
       <form action={save}>
-        <fieldset disabled={!online} className="grid gap-4 max-w-xl py-5">
+        <fieldset disabled={row.id>=10?!prOnline:!online} className="grid gap-4 max-w-xl py-5">
           <input type="hidden" name="id" value={row.id}/>
           <input type="hidden" name="revision" value={row.revision}/>
           <label className="grid gap-2">Name<input name="name" required maxLength={100} defaultValue={row.name}/></label>
-          <label className="grid gap-2">Department<select name="department" defaultValue={row.department}><option>Music</option><option>Dance</option></select></label>
+          {row.id>=10?<input type="hidden" name="department" value="PR"/>:<label className="grid gap-2">Department<select name="department" defaultValue={row.department}><option>Music</option><option>Dance</option></select></label>}
           <label className="grid gap-2">Description<textarea name="description" rows={5} maxLength={1200} defaultValue={row.description}/></label>
           <label className="grid gap-2">Crew leads<textarea name="leads" maxLength={300} defaultValue={row.leads} placeholder="One name per line"/></label>
           {row.logo && <><img width="90" src={row.logo} alt="Current logo"/>{row.logo.startsWith('data:') && <label><input type="checkbox" name="remove"/> Restore default logo or initials</label>}</>}

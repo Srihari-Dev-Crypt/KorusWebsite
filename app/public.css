@@ -210,3 +210,23 @@
   .public-site .pub-actions{gap:10px}
   .public-site .pub-brand strong span{display:none}
 }
+
+.navigation-pending{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.pub-header:has(.navigation-pending)::before,
+.pub-header-space:has(+ dialog .navigation-pending) .pub-header::before{
+ content:"";position:absolute;bottom:0;left:0;height:3px;width:100%;background:var(--accent);transform-origin:left;animation:korus-route 2s ease-out forwards;pointer-events:none
+}
+@keyframes korus-route{from{transform:scaleX(.08)}to{transform:scaleX(.92)}}
+@media(prefers-reduced-motion:reduce){.pub-header:has(.navigation-pending)::before,.pub-header-space:has(+ dialog .navigation-pending) .pub-header::before{animation:none}}
+@media(min-width:1151px) and (max-width:1650px){
+ .public-site .pub-nav{gap:1vw;white-space:nowrap}
+ .public-site .pub-nav a{font-size:1.38vw;gap:4px}
+ .public-site .pub-header{padding-inline:2.5vw;gap:10px}
+ .public-site .pub-actions{gap:9px}
+ .public-site .pub-brand strong span{display:none}
+}
+.public-site .ar-hero.ar-section-music:before{background-image:url('/images/korus/sitar.webp');background-position:center 42%}
+.public-site .ar-hero.ar-section-dance:before{background-image:url('/images/korus/festival.webp');background-position:center 48%}
+.public-site .ar-hero.ar-section-songs:before{background-image:url('/images/korus/spotlight.webp')}
+.public-site .ar-hero.ar-section-performers:before{background-image:url('/images/korus/ceremony.webp')}
+.public-site .ar-hero.ar-section-events:before{background-image:url('/images/korus/audience.webp')}

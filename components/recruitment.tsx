@@ -10,7 +10,7 @@ export function Recruitment(){
  const {recruitmentReady}=useEntrance();
  const path=usePathname(),dialog=useRef<HTMLDialogElement>(null),current=useRef<Announcement|null>(null);
  const [announcement,setAnnouncement]=useState<Announcement|null>(null);
- const eligible=!/^\/(login|auth|admin|unauthorized)(\/|$)/.test(path);
+ const eligible=!/^\/(login|auth|admin|unauthorized|practice)(\/|$)/.test(path);
  const restore=useRef<HTMLElement|null>(null);
  const unlock=useRef<(()=>void)|null>(null);
  function close(){
@@ -43,7 +43,7 @@ export function Recruitment(){
   void refresh();const timer=setInterval(()=>{if(document.visibilityState==='visible')void refresh()},30000);
   window.addEventListener('korus:archive-change',refresh);window.addEventListener('korus:recruitment-open',manual);window.addEventListener('korus:modal-opening',close);window.addEventListener('storage',storage);document.addEventListener('visibilitychange',visible);
   return()=>{alive=false;controller.abort();clearInterval(timer);dialog.current?.close();unlock.current?.();unlock.current=null;window.dispatchEvent(new CustomEvent('korus:recruitment-state',{detail:false}));window.removeEventListener('korus:archive-change',refresh);window.removeEventListener('korus:recruitment-open',manual);window.removeEventListener('korus:modal-opening',close);window.removeEventListener('storage',storage);document.removeEventListener('visibilitychange',visible)};
- },[path,eligible,recruitmentReady]);
+ },[eligible,recruitmentReady]);
  if(!eligible)return null;
  return <dialog ref={dialog} className="recruitment-dialog" aria-labelledby="recruitment-heading" onCancel={e=>{e.preventDefault();close()}}>{announcement&&<RecruitmentPass headline={announcement.headline} body={announcement.body} onClose={close}/>}</dialog>;
 }

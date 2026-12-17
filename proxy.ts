@@ -16,7 +16,7 @@ export async function proxy(request: NextRequest) {
       (development ? " 'unsafe-eval'" : ""),
     // Responsive charts and positional UI components use inline style properties.
     "style-src 'self' 'unsafe-inline'",
-    "img-src 'self' data: blob: " + external,
+    "img-src 'self' data: blob: " + external + " https://ksac.kiit.ac.in/wp-content/uploads/2026/11/ksac-home-1.png",
     "connect-src 'self' " +
       external +
       " " +
@@ -44,6 +44,11 @@ export async function proxy(request: NextRequest) {
     return response;
   }
   let response = next();
+  if (request.nextUrl.pathname === '/api/practice') return response;
+  if (request.nextUrl.pathname === '/practice/login') return response;
+  if (development && request.nextUrl.pathname === '/practice') {
+    return response;
+  }
   if (!configured) return response;
   const db = createServerClient(...connection(), {
     cookieOptions: {secure: request.nextUrl.protocol === 'https:', sameSite: 'lax', path: '/'},

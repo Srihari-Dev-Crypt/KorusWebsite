@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1040 218">
+<title>KORUS</title>
+<defs>
+ <linearGradient id="mirror" x2=".04" y2="1">
+  <stop stop-color="#244664"/><stop offset=".08" stop-color="#84bad7"/><stop offset=".24" stop-color="#f9ffff"/>
+  <stop offset=".41" stop-color="#b2e8fc"/><stop offset=".47" stop-color="#fffde4"/>
+  <stop offset=".48" stop-color="#102034"/><stop offset=".56" stop-color="#234565"/>
+  <stop offset=".75" stop-color="#78b4ce"/><stop offset=".91" stop-color="#fffde4"/><stop offset="1" stop-color="#47789c"/>
+ </linearGradient>
+ <linearGradient id="edge" x2=".85" y2=".25" spreadMethod="reflect">
+  <stop stop-color="#162438"/><stop offset=".14" stop-color="#fcfffa"/><stop offset=".28" stop-color="#3d718a"/>
+  <stop offset=".48" stop-color="#0d2339"/><stop offset=".67" stop-color="#f5ffff"/><stop offset=".89" stop-color="#537694"/><stop offset="1" stop-color="#e7ffff"/>
+ </linearGradient>
+ <linearGradient id="shine" x2=".19" y2=".35" spreadMethod="reflect">
+  <stop stop-color="white" stop-opacity=".58"/><stop offset=".19" stop-color="white" stop-opacity=".06"/>
+  <stop offset=".72" stop-color="#163045" stop-opacity=".26"/><stop offset="1" stop-color="#c7faff" stop-opacity=".44"/>
+ </linearGradient>
+ <g id="type" fill-rule="evenodd" stroke-linejoin="round">
+  <path d="M7 9H97L75 23V91L152 23 134 9H207L112 87Q164 169 214 192Q139 193 117 167L75 111V168L99 183H7L29 168V23Z"/>
+  <path d="M298 5C427 5 418 187 294 187C163 187 173 5 298 5ZM294 20C231 20 227 172 298 172C360 172 365 20 294 20Z"/>
+  <path d="M399 9H513C599 9 601 93 531 103C560 151 605 192 683 194C576 210 534 186 506 145L482 109H467V168L490 183H399L421 168V23ZM467 24V94H487C541 94 543 24 499 24Z"/>
+  <path d="M598 9H690L667 23V113C667 185 760 177 760 115V23L736 9H803L782 23V115C782 210 621 211 621 118V23Z"/>
+  <path d="M964 60C933 -2 844 12 851 49C856 79 974 67 974 128C974 178 902 203 824 173L807 185V123C846 194 948 178 935 142C926 114 814 122 814 62C814 14 882 -11 951 18L966 7Z"/>
+ </g>
+</defs>
+<g transform="translate(34 5) skewX(-8) scale(1.015 1)">
+ <use xlink:href="#type" transform="translate(3 8)" fill="#091421" stroke="url(#edge)" stroke-width="5"/>
+ <use xlink:href="#type" fill="#152434" stroke="#e4fbff" stroke-width="6"/>
+ <use xlink:href="#type" fill="url(#mirror)" stroke="url(#edge)" stroke-width="4"/>
+ <use xlink:href="#type" fill="url(#shine)" stroke="#f2ffff" stroke-width=".85"/>
+</g>
+</svg>

@@ -18,7 +18,7 @@ export async function generateMetadata({params,searchParams}:Props) {
 }
 function Relations({title,records,section}:{title:string;records:Entity[];section:Section}) {
   if(!records.length) return null;
-  return <section className="ar-panel ar-detail-block"><h2>{title}</h2><div className="ar-tags">{records.map(r=><Link key={r.id} href={'/'+section+'/'+r.id}>{r.name}</Link>)}</div></section>;
+  return <section className="ar-panel ar-detail-block"><h2>{title}</h2><div className="ar-tags">{records.map(r=><Link prefetch={false} key={r.id} href={'/'+section+'/'+r.id}>{r.name}</Link>)}</div></section>;
 }
 
 export default async function Detail({params,searchParams}:Props) {
@@ -34,7 +34,7 @@ export default async function Detail({params,searchParams}:Props) {
   const former=profile.members.filter(m=>m.left_on&&m.left_on<currentDay);
   const upcoming=profile.members.filter(m=>m.joined_on>currentDay);
   return <article className="ar-page">
-    <Link href={'/'+section+(typeof query.return==='string'?'?'+new URLSearchParams(query.return).toString():'')} className="ar-back"><ChevronLeft size={16}/>{sections[section].title}</Link>
+    <Link prefetch={false} href={'/'+section+(typeof query.return==='string'?'?'+new URLSearchParams(query.return).toString():'')} className="ar-back"><ChevronLeft size={16}/>{sections[section].title}</Link>
     <header className="ar-profile"><div className="ar-profile-avatar">{'photoUrl' in result&&result.photoUrl?<img src={result.photoUrl} alt=""/>:<Icon size={30}/>}</div>
       <div><span className="ar-kicker">{sections[section].singular}</span><h1>{profile.name}</h1>{profile.description&&<p>{profile.description}</p>}
       <small className="ar-id">Record ID · {profile.id}</small></div></header>
@@ -47,14 +47,14 @@ export default async function Detail({params,searchParams}:Props) {
       {[['Current members',members],['Former members',former],['Upcoming members',upcoming]].map(([title,group])=>{
         const list=group as typeof members;
         if(!list.length && title!=='Current members') return null;
-        return <div className="ar-member-group" key={String(title)}><h3>{String(title)}</h3>{list.length?<ul>{list.map(m=><li key={m.id+m.joined_on}><Link href={'/performers/'+m.id}>{m.name}</Link><small>{displayDate(m.joined_on)} – {m.left_on?displayDate(m.left_on):'present'}</small></li>)}</ul>:<p>No current members recorded.</p>}</div>;
+        return <div className="ar-member-group" key={String(title)}><h3>{String(title)}</h3>{list.length?<ul>{list.map(m=><li key={m.id+m.joined_on}><Link prefetch={false} href={'/performers/'+m.id}>{m.name}</Link><small>{displayDate(m.joined_on)} – {m.left_on?displayDate(m.left_on):'present'}</small></li>)}</ul>:<p>No current members recorded.</p>}</div>;
       })}</section>}
     <section className="ar-panel"><div className="ar-panel-head"><div><h2>{showStats?'Performance history':'Performance credits'}</h2>{showStats&&profile.first&&<span className="ar-muted"><Clock3 size={13}/> {displayDate(profile.first)} – {displayDate(profile.latest)}</span>}</div></div>
     {history.length?<ol className="ar-history">{history.map(h=><li key={h.id}><div className="ar-history-title"><span className={'ar-badge '+h.department}>{h.department}</span>
-      <h3><Link href={'/'+h.department+'/'+h.id}>{h.title}</Link></h3></div>
-      <p className="ar-event-line"><CalendarDays size={15}/><Link href={'/events/'+h.event_id}>{h.event_name}</Link>{h.date&&<><span>·</span>{displayDate(h.date)}</>}</p>
-      {h.crew&&<div className="ar-credit"><strong>Crew</strong><Link href={'/crews/'+h.crew.id}>{h.crew.name}</Link></div>}
-      {h.songs.length>0&&<div className="ar-credit"><strong>Songs</strong><div className="ar-inline">{h.songs.map(s=><Link href={'/songs/'+s.id} key={s.id}>{s.name}</Link>)}</div></div>}
+      <h3><Link prefetch={false} href={'/'+h.department+'/'+h.id}>{h.title}</Link></h3></div>
+      <p className="ar-event-line"><CalendarDays size={15}/><Link prefetch={false} href={'/events/'+h.event_id}>{h.event_name}</Link>{h.date&&<><span>·</span>{displayDate(h.date)}</>}</p>
+      {h.crew&&<div className="ar-credit"><strong>Crew</strong><Link prefetch={false} href={'/crews/'+h.crew.id}>{h.crew.name}</Link></div>}
+      {h.songs.length>0&&<div className="ar-credit"><strong>Songs</strong><div className="ar-inline">{h.songs.map(s=><Link prefetch={false} href={'/songs/'+s.id} key={s.id}>{s.name}</Link>)}</div></div>}
       {h.participants.length>0&&<PerformanceCredits row={h}/>}
       </li>)}</ol>:<ArchiveEmpty title="No performances on this page" details="Published appearances linked to this record appear here."/>}
     <Pager path={'/'+section+'/'+id} page={page} total={total}/></section>
