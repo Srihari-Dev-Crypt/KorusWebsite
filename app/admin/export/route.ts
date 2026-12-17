@@ -101,8 +101,8 @@ export async function GET(req: NextRequest) {
       { headers },
     );
   }
-  const { Workbook } = await import("exceljs");
-  const book = new Workbook();
+  const { default: write } = await import("write-excel-file/universal-single-thread");
+  const book: {sheet:string, data:import("write-excel-file/universal-single-thread").Row[]}[] = [];
   const tables = [
     "events",
     "performers",
@@ -116,7 +116,8 @@ export async function GET(req: NextRequest) {
     "performance_songs",
   ];
   for (const table of tables) {
-    const sheet = book.addWorksheet(table);
+    const sheet: typeof book[number]["data"] = [];
+    book.push({sheet:table,data:sheet});
     let fields: string[] = [];
     const composite =
       table === "participant_roles"
@@ -141,10 +142,9 @@ export async function GET(req: NextRequest) {
       for (const row of group) {
         if (!fields.length) {
           fields = Object.keys(row);
-          sheet.addRow(fields);
-          sheet.getRow(1).font = { bold: true };
+          sheet.push(fields.map(value => ({value,fontWeight:"bold"})));
         }
-        sheet.addRow(
+        sheet.push(
           fields.map((k) =>
             spreadsheetCell(
               typeof row[k] === "object" && row[k] !== null
@@ -156,6 +156,6 @@ export async function GET(req: NextRequest) {
       }
     }
   }
-  const buf = await book.xlsx.writeBuffer();
+  const buf = await write(book).toArrayBuffer();
   return new Response(new Uint8Array(buf), { headers });
 }

@@ -31,6 +31,7 @@ export default async function AdminLayout({
         <Link href="/admin/logs">Activity log</Link>
         <Link href="/admin/trash">Trash</Link>
         <Link href="/admin/settings">Access</Link>
+        <Link href="/admin/gallery">Gallery</Link>
         <Link href="/admin/recruitment">Recruitment</Link>
       </nav>
       {children}

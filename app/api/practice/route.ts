@@ -23,6 +23,22 @@ function response(data: unknown, status = 200) {
     headers: { "Cache-Control": "private, no-store" },
   });
 }
+import {limitedBody,BodyLimitError} from '@/lib/security/request'
+import {getCloudflareContext} from '@opennextjs/cloudflare'
+
+type Limit={limit(input:{key:string}):Promise<{success:boolean}>}
+async function allowed(req:NextRequest,email?:string){
+  const env=getCloudflareContext().env as unknown as Record<'PRACTICE_RATE'|'LOGIN_RATE'|'ACCOUNT_RATE',Limit>
+  const key=req.headers.get('cf-connecting-ip')||'unknown'
+  if(!email)return (await env.PRACTICE_RATE.limit({key})).success
+  if(!(await env.LOGIN_RATE.limit({key})).success)return false
+  const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(email))
+  return (await env.ACCOUNT_RATE.limit({key:Array.from(new Uint8Array(digest)).join('-')})).success
+}
+function blocked(){
+  console.warn('Practice request throttled')
+  return Response.json({error:'Too many requests. Retry in one minute.'},{status:429,headers:{'Retry-After':'60','Cache-Control':'no-store'}})
+}
 async function handle(req: NextRequest) {
   try {
     const url = new URL(req.url);
@@ -32,6 +48,8 @@ async function handle(req: NextRequest) {
       process.env.PRACTICE_JOB_SECRET &&
       req.headers.get("authorization") ===
         "Bearer " + process.env.PRACTICE_JOB_SECRET;
+    const protect=!job&&process.env.NODE_ENV==='production'&&!!process.env.PRACTICE_STORE_KEY
+    if(protect&&!await allowed(req))return blocked()
     let p: Record<string, string> = {};
     if (req.method === "POST" && !job) {
       if (
@@ -39,9 +57,9 @@ async function handle(req: NextRequest) {
         req.headers.get("content-type") !== "application/json"
       )
         return response({}, 403);
-      const raw = await req.text();
-      if (raw.length > 65536) return response({}, 413);
-      p = JSON.parse(raw);
+      if(!req.body)return response({},400)
+      const raw=await limitedBody(req,65536)
+      try { p=JSON.parse(await raw.text()) } catch { return response({},400) }
       if (
         !p ||
         !Object.hasOwn(p, "action") ||
@@ -75,6 +93,19 @@ async function handle(req: NextRequest) {
     }
     const db=service(supabaseUrl,supabaseKey,{auth:{persistSession:false,autoRefreshToken:false}})
     if(!job&&p.action==='login'){
+      p.email=p.email?.trim().toLowerCase()
+      if(!p.email||p.email.length>254||!institutional(p.email)||!p.password||p.password.length>128)return response(null,403)
+      if(protect&&!await allowed(req,p.email))return blocked()
+      const secret=process.env.TURNSTILE_SECRET_KEY
+      if(secret||process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY){
+        if(!secret||!process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY)return response({error:'Sign-in configuration unavailable'},503)
+        if(!p.token||p.token.length>2048)return response({error:'Complete the security check.'},400)
+        const check=await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify',{
+          method:'POST',body:new URLSearchParams({secret,response:p.token}),signal:AbortSignal.timeout(6000)
+        })
+        const result=await check.json() as {success:boolean,hostname:string,action:string}
+        if(!check.ok||!result.success||result.hostname!==url.hostname||result.action!=='practice')return response({error:'Security check failed. Refresh and retry.'},400)
+      }
       const {data,error}=await db.rpc('practice_store',{capability})
       if(error||!data?.payload?.leads.some((lead:State['leads'][number])=>listedLead(lead)&&lead.email===p.email&&(lead.passwordReady||Number(lead.temporaryUntil)>Date.now())))return response(null,403)
       const auth=await createClient()
@@ -181,6 +212,8 @@ async function handle(req: NextRequest) {
     }
     return response({ error: "Schedule changed. Try again." }, 409);
   } catch (e) {
+    if(e instanceof BodyLimitError)return response({},413)
+    if(!(e instanceof Invalid))console.error('Practice service unavailable')
     return e instanceof Invalid
       ? response({ error: e.message }, 409)
       : response({ error: "Practice service unavailable. Please retry." }, 503);

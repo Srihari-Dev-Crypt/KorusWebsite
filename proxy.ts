@@ -26,6 +26,7 @@ export async function proxy(request: NextRequest) {
     "object-src 'none'",
     "base-uri 'none'",
     "form-action 'self'",
+    "frame-src 'self' https://challenges.cloudflare.com",
     "frame-ancestors 'none'",
     ...(development ? [] : ["upgrade-insecure-requests"]),
   ].join("; ");

@@ -1,10 +1,12 @@
 import {ArrowUpRight, Camera} from 'lucide-react'
-import albums from './albums.json'
+import {galleryAlbums} from '@/lib/gallery'
+export const dynamic='force-dynamic'
 import './gallery.css'
 
 export const metadata={title:'Gallery',description:'Event photography by KORUS Public Relations.'}
 
-export default function Gallery(){
+export default async function Gallery(){
+  const albums=await galleryAlbums()
   return <section className="photo-index">
     <header>
       <div><p className="pub-kicker"><Camera size={18}/> KORUS PR / Photography</p>

@@ -20,6 +20,10 @@ export class BodyLimitError extends Error {}
 export async function limitedFormData(request: Request, limit: number): Promise<FormData> {
   if (!request.headers.get('content-type')?.toLowerCase().startsWith('multipart/form-data;'))
     throw new TypeError('Multipart form required');
+  return new Response(await limitedBody(request,limit), {headers: {'Content-Type': request.headers.get('content-type')!}}).formData();
+}
+
+export async function limitedBody(request: Request, limit: number) {
   const reader = request.body?.getReader();
   if (!reader) throw new TypeError('Body required');
   const chunks: ArrayBuffer[] = [];
@@ -33,5 +37,5 @@ export async function limitedFormData(request: Request, limit: number): Promise<
       chunks.push(Uint8Array.from(value).buffer);
     }
   } finally { reader.releaseLock(); }
-  return new Response(new Blob(chunks), {headers: {'Content-Type': request.headers.get('content-type')!}}).formData();
+  return new Blob(chunks);
 }

@@ -1,1 +1,63 @@
-{"$schema":"node_modules/wrangler/config-schema.json","name":"korus-performance-archive","main":".open-next/worker.js","compatibility_date":"2026-11-25","compatibility_flags":["nodejs_compat","global_fetch_strictly_public"],"assets":{"directory":".open-next/assets","binding":"ASSETS"},"services":[{"binding":"WORKER_SELF_REFERENCE","service":"korus-performance-archive"}],"vars":{"NEXT_PUBLIC_SUPABASE_URL":"https://kclkuhijyssaymnvvufw.supabase.co","NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY":"sb_publishable_-BkJhRNySvXT4IqtQ1uLEw_Yrvz4pfc"}}
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "korus-performance-archive",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-11-25",
+  "compatibility_flags": [
+    "nodejs_compat",
+    "global_fetch_strictly_public"
+  ],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    {
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "korus-performance-archive"
+    }
+  ],
+  "vars": {
+    "NEXT_PUBLIC_SUPABASE_URL": "https://kclkuhijyssaymnvvufw.supabase.co",
+    "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY": "sb_publishable_-BkJhRNySvXT4IqtQ1uLEw_Yrvz4pfc"
+  },
+  "kv_namespaces": [
+    {
+      "binding": "KORUS_GALLERY",
+      "id": "eba2c7022f274b02956c0380ce8deec5"
+    }
+  ],
+  "ratelimits": [
+    {
+      "name": "PRACTICE_RATE",
+      "namespace_id": "1001",
+      "simple": {
+        "limit": 180,
+        "period": 60
+      }
+    },
+    {
+      "name": "LOGIN_RATE",
+      "namespace_id": "1002",
+      "simple": {
+        "limit": 30,
+        "period": 60
+      }
+    },
+    {
+      "name": "ACCOUNT_RATE",
+      "namespace_id": "1003",
+      "simple": {
+        "limit": 8,
+        "period": 60
+      }
+    }
+  ],
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "invocation_logs": false
+    }
+  }
+}

@@ -1,4 +1,21 @@
 "use client";
+function Challenge(){
+  const box=useRef<HTMLDivElement>(null)
+  const key=process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY
+  useEffect(()=>{
+    if(!key||!box.current)return
+    const root=box.current
+    const script=document.createElement('script')
+    script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'
+    const api=window as unknown as {turnstile?:{render:(el:HTMLElement,options:object)=>string,remove:(id:string)=>void}}
+    let id:string|undefined
+    function render(){id=api.turnstile?.render(root,{sitekey:key,action:'practice',size:'flexible'})}
+    if(api.turnstile)render()
+    else {script.onload=render;document.head.appendChild(script)}
+    return ()=>{script.onload=null;script.remove();if(id)api.turnstile?.remove(id)}
+  },[key])
+  return key?<div ref={box}/>:null
+}
 import { useEffect, useState, useRef, type FormEvent } from "react";
 import {
   Bell,
@@ -76,6 +93,7 @@ export default function Practice() {
       if (r.ok && result?.error) throw new Error(result.error);
       if (id !== seq.current) return;
       if (!r.ok) {
+        if (r.status===429||r.status===503||r.status===400)throw new Error(result?.error||'Please retry')
         if (r.status === 403 || p?.action==='login') return location.replace('/');
         throw new Error(result.error || "Try again");
       }
@@ -259,10 +277,11 @@ export default function Practice() {
             return send({action:'change',password})
           }
           if(!institutional(email))return location.replace('/')
-          return send({action:'login',email,password})
+          return send({action:'login',email,password,token:String(f.get('cf-turnstile-response')||'')})
         }}>
         {!changeRequired&&<label>KIIT email<input type="email" required autoComplete="username" name="email" placeholder="you@kiit.ac.in"/></label>}
         <label>{changeRequired?'New password':'Password'}<input name="password" type="password" required autoComplete={changeRequired?'new-password':'current-password'} minLength={changeRequired?15:1} maxLength={128}/></label>
+        {!changeRequired&&<Challenge/>}
         {changeRequired&&<label>Confirm new password<input type="password" name="confirm" autoComplete="new-password" required/></label>}
         <button disabled={busy} className="ph-primary">{changeRequired?'Save and continue':'Sign in'} <ArrowUpRight size={18}/></button>
         </form>
