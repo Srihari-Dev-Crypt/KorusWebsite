@@ -20,7 +20,9 @@ export default function AboutKSAC(){
         <p>From a first rehearsal to a festival stage, KSAC brings students from across KIIT together to perform, create and organise events.</p>
         <a href={site+'about-ksac/'}>Visit the official KSAC site <ArrowUpRight/></a>
       </div>
-      <a className="ksac-photo" href={site} aria-label="KIIT Student Activity Centre — official website"><span aria-hidden="true">KSAC</span></a>
+      <a className="ksac-photo" href={site} aria-label="KIIT Student Activity Centre — official website">
+        <img src="/images/korus/ksac-main.webp" width={1920} height={1080} fetchPriority="high" alt="KSAC representatives presenting the 2026 Leaders Log on stage" />
+      </a>
     </header>
     <section><h2>Beyond the classroom</h2><div>
       <p>KSAC gives students a place to try new interests and share their culture. Students also learn to lead by planning workshops, coordinating teams and running events.</p>

@@ -16,7 +16,7 @@ export async function proxy(request: NextRequest) {
       (development ? " 'unsafe-eval'" : ""),
     // Responsive charts and positional UI components use inline style properties.
     "style-src 'self' 'unsafe-inline'",
-    "img-src 'self' data: blob: " + external + " https://ksac.kiit.ac.in/wp-content/uploads/2026/11/ksac-home-1.png",
+    "img-src 'self' data: blob: " + external,
     "connect-src 'self' " +
       external +
       " " +
