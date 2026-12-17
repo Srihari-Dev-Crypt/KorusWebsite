@@ -36,9 +36,15 @@ export function LoginPanel({
     try {
       const db = createClient();
       if (mode === "forgot") {
-        await db.auth.resetPasswordForEmail(email, {
+        const { error } = await db.auth.resetPasswordForEmail(email, {
           redirectTo: location.origin + "/auth/confirm?next=reset",
         });
+        if (error) {
+          setMessage(error.status === 429
+            ? "Too many requests. Wait a few minutes before requesting another link."
+            : "The recovery request failed. Please try again later.");
+          return;
+        }
         setMessage(
           "If your account is eligible, a recovery link will arrive by email.",
         );
@@ -62,6 +68,14 @@ export function LoginPanel({
       }
       if (mode === "login") {
         const result = await db.auth.signInWithPassword({ email, password });
+        if (result.error?.code === "invalid_credentials") {
+          setMessage("The email and password didn’t match. Check the saved password or choose Forgot password? to request a recovery link.");
+          return;
+        }
+        if (result.error?.status === 429) {
+          setMessage("Too many attempts. Wait a few minutes before signing in again.");
+          return;
+        }
         if (result.error || !result.data.user?.email_confirmed_at)
           throw new Error();
         const role = await db.rpc("has_admin_role");
