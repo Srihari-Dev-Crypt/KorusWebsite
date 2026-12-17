@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync, writeFileSync, mkdirSync} from 'node:fs';
 const env=Object.fromEntries(readFileSync('.env.local','utf8').split(/\r?\n/).filter(l=>/^[A-Z_]+=/.test(l)).map(l=>{const i=l.indexOf('=');return [l.slice(0,i),l.slice(i+1).replace(/^"|"$/g,'')]}));
-const base=process.env.TEST_URL||'https://korus-performance-archive.korus-performance-archive.workers.dev';
+const base=process.env.TEST_URL||'https://www.korushq.workers.dev';
 const api=env.NEXT_PUBLIC_SUPABASE_URL;
 const key=env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
 const results=[];

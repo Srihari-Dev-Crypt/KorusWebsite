@@ -1,7 +1,7 @@
 const {chromium}=require('@playwright/test');
 const fs=require('fs');
 const {execFileSync}=require('child_process');
-const base='https://korus-performance-archive.korus-performance-archive.workers.dev';
+const base='https://www.korushq.workers.dev';
 const findings=[],checked=new Set(),tasks=[],retry=[];
 const patterns=[['privileged Supabase key',/sb_secret_[A-Za-z0-9_-]{16,}/],['private key',/-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----/],['database credential',/postgres(?:ql)?:\/\/[^\s"']+:[^\s"']+@/],['GitHub token',/gh[pousr]_[A-Za-z0-9]{30,}/],['non-null roll number',/roll_number[\\"\s:]+[0-9]{6,}/],['personal email',/[A-Z0-9._%+-]+@(?:gmail\.com|kiit\.ac\.in|yahoo\.com|outlook\.com)/i]];
 function scan(text,source){for(const [name,re] of patterns)if(re.test(text))findings.push({name,source});for(const jwt of text.match(/eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+/g)||[]){try{if(JSON.parse(Buffer.from(jwt.split('.')[1],'base64url')).role==='service_role')findings.push({name:'service-role JWT',source})}catch{}}}
