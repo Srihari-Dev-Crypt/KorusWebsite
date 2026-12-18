@@ -51,7 +51,7 @@ export type Lead = {
   match: boolean;
   status: string;
 };
-export type Actor = { id: string; email: string; admin: boolean };
+export type Actor = { id: string; email: string; admin: boolean; allCrews?: boolean };
 export type Block = {
   id: string;
   room: number;
@@ -295,7 +295,7 @@ export function apply(
       ? -1
       : action === "move"
         ? b!.crew
-        : admin
+        : admin || a.allCrews
           ? num(p.crew, 8)
           : me!.crew;
     const selected = block
@@ -423,7 +423,7 @@ export function apply(
     );
     return;
   }
-  check(b && active(b) && (admin || b.crew === me?.crew));
+  check(b && active(b) && (admin || a.allCrews || b.crew === me?.crew));
   if (action === "cancel" && !b.in) b.status = "Cancelled";
   else if (
     admin &&
@@ -461,6 +461,7 @@ export function view(s: State, a: Actor, now: number) {
   return {
     now,
     admin,
+    allCrews: access && !!a.allCrews,
     me,
     email: a.email,
     settings: access ? s.settings : null,
@@ -469,7 +470,7 @@ export function view(s: State, a: Actor, now: number) {
       : admin
         ? s.slots
         : s.slots.flatMap<Booking>((b) =>
-            b.crew === me!.crew
+            a.allCrews || b.crew === me!.crew
               ? [b]
               : eligible(me!.crew, b.room) && active(b)
                 ? [
@@ -489,7 +490,7 @@ export function view(s: State, a: Actor, now: number) {
       : admin
         ? s.blocks
         : s.blocks
-            .filter((b) => eligible(me!.crew, b.room))
+            .filter((b) => a.allCrews || eligible(me!.crew, b.room))
             .map((b) => ({ ...b, reason: "" })),
     leads: admin ? s.leads : [],
     log: admin ? s.log.slice(-100) : [],

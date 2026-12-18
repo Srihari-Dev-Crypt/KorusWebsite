@@ -38,7 +38,6 @@ import {
   midnight,
   label,
   time,
-  institutional,
 } from "@/lib/practice";
 import "./practice.css";
 
@@ -157,22 +156,23 @@ export default function Practice() {
   }
   const d = data,
     admin = d?.admin,
+    allCrews = admin || d?.allCrews,
     me = d?.me,
     settings = d?.settings;
   const today = d ? midnight(dateOf(d.now)) : 0,
     day = date ? midnight(date) : today;
   const visible = rooms
     .map((_, i) => i)
-    .filter((i) => admin || (me && eligible(me.crew, i)));
+    .filter((i) => allCrews || (me && eligible(me.crew, i)));
   const slots = d?.slots || [];
   function book(i: number, b?: Booking) {
     nav("Reserve");
     open(b);
     select(i);
-    assign(b?.crew ?? me?.crew ?? (i === 2 ? 4 : 0));
+    assign(b?.crew ?? (allCrews ? undefined : me?.crew) ?? (i === 2 ? 4 : 0));
   }
   function row(b: Booking) {
-    const own = admin || me?.crew === b.crew;
+    const own = allCrews || me?.crew === b.crew;
     const button = (action: string, title: string) => (
       <button
         onClick={() => {
@@ -231,7 +231,7 @@ export default function Practice() {
     ) : (
       <p>No reservations here.</p>
     );
-  const mine = slots.filter((b) => admin || b.crew === me?.crew);
+  const mine = slots.filter((b) => allCrews || b.crew === me?.crew);
   const unread = d?.notes.filter((n) => !n.read).length;
   return (
     <div className="ph">
@@ -268,7 +268,7 @@ export default function Practice() {
       {d===null&&<section className="ph-access">
         <small>01 / Crew leads</small>
         <h2>{changeRequired?'Choose a new password':'Lead sign in'}</h2>
-        <p>{changeRequired?'Replace your temporary password before opening the schedule. Use a unique passphrase of 15–128 characters.':'Use your @kiit.ac.in address and the password issued by your administrator.'}</p>
+        <p>{changeRequired?'Replace your temporary password before opening the schedule. Use a unique passphrase of 15–128 characters.':'Use your approved email address and the password issued by your administrator.'}</p>
         <form key={String(changeRequired)} onSubmit={async e=>{
           e.preventDefault()
           const f=new FormData(e.currentTarget),email=String(f.get('email')||'').trim().toLowerCase(),password=String(f.get('password'))
@@ -276,10 +276,9 @@ export default function Practice() {
             if(password!==f.get('confirm'))return say('Passwords do not match.')
             return send({action:'change',password})
           }
-          if(!institutional(email))return location.replace('/')
           return send({action:'login',email,password,token:String(f.get('cf-turnstile-response')||'')})
         }}>
-        {!changeRequired&&<label>KIIT email<input type="email" required autoComplete="username" name="email" placeholder="you@kiit.ac.in"/></label>}
+        {!changeRequired&&<label>Lead email<input type="email" required autoComplete="username" name="email" placeholder="you@kiit.ac.in"/></label>}
         <label>{changeRequired?'New password':'Password'}<input name="password" type="password" required autoComplete={changeRequired?'new-password':'current-password'} minLength={changeRequired?15:1} maxLength={128}/></label>
         {!changeRequired&&<Challenge/>}
         {changeRequired&&<label>Confirm new password<input type="password" name="confirm" autoComplete="new-password" required/></label>}
@@ -335,7 +334,7 @@ export default function Practice() {
               <div className="ph-row">
                 <h2>
                   {day === today ? "Today" : pretty(day)}{" "}
-                  <small>{admin ? "All rooms" : crews[me!.crew]}</small>
+                  <small>{allCrews ? "All rooms" : crews[me!.crew]}</small>
                 </h2>
                 <div className="ph-tools">
                   <select
@@ -486,7 +485,7 @@ export default function Practice() {
                 Book through {dateOf(today + settings.days * 1440)}.
               </p>
               <form onSubmit={form(edit ? "move" : "book", edit?.id)}>
-                {admin && !edit ? (
+                {allCrews && !edit ? (
                   <label>
                     Crew
                     <select
@@ -548,7 +547,7 @@ export default function Practice() {
           )}
           {tab === "My bookings" && (
             <>
-              <h2>{admin ? "All upcoming bookings" : "Crew bookings"}</h2>
+              <h2>{allCrews ? "All upcoming bookings" : "Crew bookings"}</h2>
               {list(mine.filter(active))}
             </>
           )}
@@ -584,7 +583,7 @@ export default function Practice() {
                       <div>
                         {l.email} · {l.roll}
                         <small>
-                          {crews[l.crew]} /{" "}
+                          {l.crew === -1 ? "All crews" : crews[l.crew]} /{" "}
                           {l.match ? "Roster matched" : "Manual review"} /{" "}
                           {l.status}
                         </small>

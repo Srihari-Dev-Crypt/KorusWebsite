@@ -24,9 +24,9 @@ const defaultLeads: Partial<Record<number,string>> = {
   7:'Adrita Dutta\nIndrasish Krishna Deb',
   8:'Arunima Mitra\nSaikat Chakraborty',
   9:'Aabritti Karmakar',
-  10:'Arya Abinash Kumar\nBibek Bhadra',
-  11:'Rajmani Jha\nVaibhav Singh',
-  12:'Sayantan Sarkar\nSoumik Chatterjee',
+  10:'Bibek Bhadra\nArya Abhinash Kumar',
+  11:'Vaibhav Singh\nRajmani Jha',
+  12:'Soumik Chatterjee\nSayantan Sarkar',
   13:'Atanu Das',
 }
 

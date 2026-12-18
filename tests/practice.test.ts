@@ -5,6 +5,21 @@ const admin={id:'a',admin:true,email:'a@example.org'}
 const lead={id:'l',admin:false,email:'l@kiit.ac.in'}
 const now=midnight('2026-12-19')+600
 const slot={action:'book',room:'0',day:'2026-12-19',from:'10:07',to:'19:00'}
+test('cross-crew booking remains separate from administration',()=>{
+ const actor={...lead,allCrews:true}
+ for(let crew=0;crew<9;crew++){
+  const s=setup()
+  s.leads[0].crew=-1
+  apply(s,actor,{...slot,crew:String(crew),room:crew<4?'0':'2'},now)
+  assert.equal(s.slots[0].crew,crew)
+  assert.equal(view(s,actor,now).slots.length,1)
+  assert.equal(view(s,actor,now).admin,false)
+  assert.throws(()=>apply(s,actor,{action:'settings',days:'7',grace:'15'},now))
+ }
+ const s=setup()
+ apply(s,lead,{...slot,crew:'3',allCrews:true},now)
+ assert.equal(s.slots[0].crew,1)
+})
 function setup(){
  const s=empty()
  apply(s,lead,{action:'apply',roll:'123456',crew:'1'},now)
