@@ -2,11 +2,11 @@
 import { useEffect,useState } from 'react'
 import Link from 'next/link'
 import {usePathname} from 'next/navigation'
-import {AudioLines,LayoutGrid,ChartNoAxesColumnIncreasing,MicVocal,Drama,UsersRound,CalendarDays,Disc3,Users,Sun,Moon,Menu,X,PanelLeftClose,PanelLeftOpen,LockKeyhole,ChevronRight,House} from 'lucide-react'
+import {AudioLines,LayoutGrid,ChartNoAxesColumnIncreasing,UsersRound,CalendarDays,Disc3,Users,Sun,Moon,Menu,X,PanelLeftClose,PanelLeftOpen,LockKeyhole,ChevronRight,House} from 'lucide-react'
 import {ArchiveSearch} from './search'
 import {ArchiveSync} from './archive-sync'
 import {PublicShell} from './public-shell'
-const groups=[{label:'Workspace',items:[['Overview','/',LayoutGrid],['Analytics','/analytics',ChartNoAxesColumnIncreasing]]},{label:'Archive',items:[['Music performances','/music',MicVocal],['Dance performances','/dance',Drama],['Members','/members',UsersRound],['Performers','/performers',UsersRound],['Events','/events',CalendarDays],['Dance crews','/crews',Users],['Song archive','/songs',Disc3]]}] as const
+const groups=[{label:'Workspace',items:[['Overview','/',LayoutGrid],['Analytics','/analytics',ChartNoAxesColumnIncreasing]]},{label:'Archive',items:[['Members','/members',UsersRound],['Performers','/performers',UsersRound],['Events','/events',CalendarDays],['Dance crews','/crews',Users],['Song archive','/songs',Disc3]]}] as const
 export function Shell({children}:{children:React.ReactNode}){
  const path=usePathname(); return path.startsWith('/admin')?<LegacyShell>{children}</LegacyShell>:<PublicShell>{children}</PublicShell>
 }

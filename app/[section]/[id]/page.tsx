@@ -34,7 +34,7 @@ export default async function Detail({params,searchParams}:Props) {
   const former=profile.members.filter(m=>m.left_on&&m.left_on<currentDay);
   const upcoming=profile.members.filter(m=>m.joined_on>currentDay);
   return <article className="ar-page">
-    <Link prefetch={false} href={'/'+section+(typeof query.return==='string'?'?'+new URLSearchParams(query.return).toString():'')} className="ar-back"><ChevronLeft size={16}/>{sections[section].title}</Link>
+    <Link prefetch={false} href={!showStats?'/events':'/'+section+(typeof query.return==='string'?'?'+new URLSearchParams(query.return).toString():'')} className="ar-back"><ChevronLeft size={16}/>{showStats?sections[section].title:'Events'}</Link>
     <header className="ar-profile"><div className="ar-profile-avatar">{'photoUrl' in result&&result.photoUrl?<img src={result.photoUrl} alt=""/>:<Icon size={30}/>}</div>
       <div><span className="ar-kicker">{sections[section].singular}</span><h1>{profile.name}</h1>{profile.description&&<p>{profile.description}</p>}
       <small className="ar-id">Record ID · {profile.id}</small></div></header>

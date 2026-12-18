@@ -1,5 +1,5 @@
 import {test,expect} from '@playwright/test';
-test('animated department navigation and keyboard disclosures remain usable',async({page})=>{
+test('animated department navigation remain usable',async({page})=>{
  await page.goto('/songs?department=music');
  const tabs=page.getByRole('navigation',{name:'Song departments'});
  await tabs.getByRole('link',{name:'Dance',exact:true}).click();
@@ -7,14 +7,6 @@ test('animated department navigation and keyboard disclosures remain usable',asy
  await expect(tabs).toHaveAttribute('data-selected','dance');
  await page.goBack();
  await expect(tabs).toHaveAttribute('data-selected','music');
- await page.goto('/dance');
- // Wait for streamed route content and hydration before sending keyboard input.
- await page.waitForLoadState('networkidle');
- const summary=page.locator('.performance-group summary').first();
- await summary.press('Enter');
- await expect(page.locator('.performance-group').first()).toHaveAttribute('open','');
- await summary.press('Enter');
- await expect(page.locator('.performance-group').first()).not.toHaveAttribute('open','');
 });
 test('reduced motion removes animated feedback on mobile',async({page})=>{
  await page.emulateMedia({reducedMotion:'reduce'});

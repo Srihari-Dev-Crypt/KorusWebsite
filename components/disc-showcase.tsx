@@ -248,7 +248,7 @@ export function DiscShowcase({crews}:{crews:Profile[]}){
       <Link prefetch={false} href={'/members?department='+dept+'&crew='+encodeURIComponent(alias)}>Meet the members <ArrowUpRight/></Link>
       <Link prefetch={false} href={'/'+dept+'?q='+encodeURIComponent(alias)}>Search performances <ArrowUpRight/></Link></>}
     </div>:<div className="cd-controls">
-      <a href="#on-stage"><ArrowDown size={17}/> Latest performances</a>
+      <a href="#latest-events"><ArrowDown size={17}/> Latest events</a>
       <div>
         {!reduced&&<button aria-label={paused?'Play rotation':'Pause rotation'} onClick={()=>setPaused(!paused)}>{paused?<Play size={16}/>:<Pause size={16}/>}</button>}
         <button aria-label="Previous crew" onClick={()=>select(current-1)}><ArrowLeft/></button>

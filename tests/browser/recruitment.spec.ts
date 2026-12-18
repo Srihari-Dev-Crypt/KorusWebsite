@@ -21,7 +21,7 @@ test('dismissal survives reload, manual reopening and reannouncement work',async
 });
 test('mobile menu reopens pass, reduced motion and login exclusion',async({page})=>{
  await page.setViewportSize({width:320,height:568});await page.emulateMedia({reducedMotion:'reduce'});
- await page.route('**/api/recruitment',r=>r.fulfill({json:{announcement}}));await page.goto('/music');
+ await page.route('**/api/recruitment',r=>r.fulfill({json:{announcement}}));await page.goto('/events');
  const pass=page.locator('.recruitment-dialog');await expect(pass).toBeVisible();
  expect(await pass.evaluate(e=>e.scrollWidth<=e.clientWidth)).toBe(true);
  expect(await pass.evaluate(e=>e.getAnimations().length)).toBe(0);

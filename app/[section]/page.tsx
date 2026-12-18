@@ -1,13 +1,12 @@
 import {DepartmentTabs} from '@/components/department-tabs';
 import Link from 'next/link';
-import {notFound} from 'next/navigation';
+import {notFound,redirect} from 'next/navigation';
 import {ChevronRight} from 'lucide-react';
 import {getDirectory} from '@/lib/archive';
 import {displayDate,isSection,sections,valueOf,type Query} from '@/lib/archive-types';
 import {ArchiveEmpty,ArchiveIntro,DirectorySearch,Pager,sectionIcons} from '@/components/archive-ui';
 import {Analytics} from '@/components/archive-analytics';
 import '@/components/archive.css';
-import {DepartmentPerformances} from '@/components/department-performances';
 
 type Props={params:Promise<{section:string}>;searchParams:Promise<Query>};
 export async function generateMetadata({params}:Props) {
@@ -17,8 +16,8 @@ export async function generateMetadata({params}:Props) {
 export default async function Directory({params,searchParams}:Props) {
   const [{section},query]=await Promise.all([params,searchParams]);
   if(section==='analytics') return <Analytics query={query}/>;
+  if(section==='music'||section==='dance') redirect('/events');
   if(!isSection(section)) notFound();
-  if(section==='music'||section==='dance')return <DepartmentPerformances department={section} q={valueOf(query,'q')}/>;
   const department=valueOf(query,'department')==='dance'?'dance':'music';
   if(section==='songs')query.department=department;
   const {rows,count,available,page}=await getDirectory(section,query);

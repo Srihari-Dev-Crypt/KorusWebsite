@@ -55,7 +55,7 @@ export default function AboutKSAC(){
     <section><h2>KORUS at KSAC</h2><div>
       <p>KORUS is KIIT’s official music and dance society. KSAC’s achievements archive features a second prize at SF Idol at IIT Kharagpur and a win for DoU at IMI Bhubaneswar’s Malang dance competition.</p>
       <Link href="/our-crews">Meet the crews <ArrowUpRight/></Link>
-      <Link href="/performances">Explore performances <ArrowUpRight/></Link>
+      <Link href="/events">Explore events <ArrowUpRight/></Link>
     </div></section>
     <section><h2>Student resources</h2><div className="ksac-links">
       {resources.map(([name,path])=><a key={name} href={site+path}>{name}<ArrowUpRight/></a>)}
