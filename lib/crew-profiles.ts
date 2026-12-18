@@ -46,7 +46,7 @@ function withPortraits(row: Profile): Profile {
   const names = defaultLeads[row.id]
   if (!names) return row
   const portraits = names.toLowerCase().split('\n').map(name => ({
-    name, src:'/images/crews/'+name.replace(/\s+/g,'-')+'.webp'
+    name, src: name === 'bibek bhadra' ? '/images/crews/bibek-bhadra.jpg' : '/images/crews/'+name.replace(/\s+/g,'-')+'.webp'
   }))
   return {...row, portraits}
 }
