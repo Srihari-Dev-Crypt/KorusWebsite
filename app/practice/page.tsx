@@ -107,7 +107,7 @@ export default function Practice() {
       if (p) {
         say(
           p.action === "book"
-            ? "Reservation saved. Check its status in My bookings."
+            ? result?.mailWarning || "Reservation saved. Check its status in My bookings."
             : "Changes saved.",
         );
         if (["move", "book"].includes(p.action)) {
@@ -172,7 +172,7 @@ export default function Practice() {
     assign(b?.crew ?? (allCrews ? undefined : me?.crew) ?? (i === 2 ? 4 : 0));
   }
   function row(b: Booking) {
-    const own = allCrews || me?.crew === b.crew;
+    const own = d?.reviewer || allCrews || me?.crew === b.crew;
     const button = (action: string, title: string) => (
       <button
         onClick={() => {
@@ -194,6 +194,8 @@ export default function Practice() {
             {rooms[b.room]} · {pretty(b.start)} · {label(b.start)} –{" "}
             {label(b.end)}
           </small>
+          {b.shared && <small>Shared dance floor</small>}
+          {b.purpose && <p style={{overflowWrap:'anywhere'}}>{b.purpose}</p>}
           {b.in && (
             <small>
               Checked in {label(b.in)} {b.out ? " → " + label(b.out) : ""}{" "}
@@ -204,7 +206,7 @@ export default function Practice() {
         <span className={"ph-state " + b.status}>{b.status}</span>
         {own && active(b) && (
           <div className="ph-tools">
-            {admin && b.status === "Pending" && (
+            {(admin || d?.reviewer) && b.status === "Pending" && (
               <>
                 {button("approve", "Approve")}
                 {button("reject", "Reject")}
@@ -213,10 +215,10 @@ export default function Practice() {
             {admin && !b.in && (
               <button onClick={() => book(b.room, b)}>Move</button>
             )}
-            {b.status === "Confirmed" &&
+            {!d?.reviewer && b.status === "Confirmed" &&
               d!.now >= b.start &&
               button("in", "Check in")}
-            {b.in ? button("out", "Check out") : button("cancel", "Cancel")}
+            {!d?.reviewer && (b.in ? button("out", "Check out") : button("cancel", "Cancel"))}
           </div>
         )}
       </div>
@@ -266,8 +268,8 @@ export default function Practice() {
       {msg && <p role="status">{msg}</p>}
       {d === undefined && !msg && <p>Loading schedule…</p>}
       {d===null&&<section className="ph-access">
-        <small>01 / Crew leads</small>
-        <h2>{changeRequired?'Choose a new password':'Lead sign in'}</h2>
+        <small>01 / Crew leads & presidency</small>
+        <h2>{changeRequired?'Choose a new password':'Practice sign in'}</h2>
         <p>{changeRequired?'Replace your temporary password before opening the schedule. Use a unique passphrase of 15–128 characters.':'Use your approved email address and the password issued by your administrator.'}</p>
         <form key={String(changeRequired)} onSubmit={async e=>{
           e.preventDefault()
@@ -278,7 +280,7 @@ export default function Practice() {
           }
           return send({action:'login',email,password,token:String(f.get('cf-turnstile-response')||'')})
         }}>
-        {!changeRequired&&<label>Lead email<input type="email" required autoComplete="username" name="email" placeholder="you@kiit.ac.in"/></label>}
+        {!changeRequired&&<label>Email address<input type="email" required autoComplete="username" name="email" placeholder="you@kiit.ac.in"/></label>}
         <label>{changeRequired?'New password':'Password'}<input name="password" type="password" required autoComplete={changeRequired?'new-password':'current-password'} minLength={changeRequired?15:1} maxLength={128}/></label>
         {!changeRequired&&<Challenge/>}
         {changeRequired&&<label>Confirm new password<input type="password" name="confirm" autoComplete="new-password" required/></label>}
@@ -286,7 +288,12 @@ export default function Practice() {
         </form>
         {!changeRequired&&<><p>First visit or lost access? Ask your administrator for a temporary password.</p><a href="/login?next=practice">Administrator sign-in <ArrowUpRight size={16}/></a></>}
       </section>}
-      {d && !settings && (
+      {d?.reviewer && <fieldset disabled={busy}><section>
+        <small>President / Vice President</small><h2>Booking requests</h2>
+        <p>Review the crew, reason and time before approving a request.</p>
+        {list(slots)}
+      </section></fieldset>}
+      {d && !d.reviewer && !settings && (
         <section>
           <h2>Lead application · {me?.status || "New"}</h2>
           <p>
@@ -401,7 +408,7 @@ export default function Practice() {
                       .sort((a, b) => a.start - b.start);
                     let free = Math.max(d.now, day + 600);
                     for (const x of holds)
-                      if (x.start <= free) free = Math.max(free, x.end);
+                      if (!("shared" in x && x.shared && (allCrews || x.crew !== me?.crew)) && x.start <= free) free = Math.max(free, x.end);
                     return (
                       <section key={i}>
                         <small>
@@ -410,7 +417,9 @@ export default function Practice() {
                         </small>
                         <h3>{rooms[i].split(" · ")[0]}</h3>
                         <p>
-                          {free >= day + 1140
+                          {i === 2 && holds.some(x => "shared" in x && x.shared && x.start <= free && free < x.end && (allCrews || x.crew !== me?.crew))
+                            ? "Shared practice · " + label(free)
+                            : free >= day + 1140
                             ? "Closed for the day"
                             : free === d.now
                               ? "Available now"
@@ -523,6 +532,14 @@ export default function Practice() {
                     )}
                   </select>
                 </label>
+                {!edit && <>
+                  <label>Reason for booking{admin && " (optional)"}
+                    <input name="purpose" required={!admin} maxLength={500} placeholder="e.g. Rehearsal for the annual showcase" />
+                  </label>
+                  {room === 2 && <label><span><input type="checkbox" name="shared" /> Share the dance floor with other crews</span>
+                    <small>Other dance crews can join this time only if they also choose to share.</small>
+                  </label>}
+                </>}
                 <Times day={edit?.start ?? Math.max(day, today)} b={edit} />
                 {settings.repeat && !edit && (
                   <>

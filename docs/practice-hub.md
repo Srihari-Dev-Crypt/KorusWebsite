@@ -19,3 +19,39 @@ Local data and salted scrypt hashes are in the ignored .tmp/practice-private/sto
 ## Defaults
 
 Seven calendar days ahead plus today. Manual approval, recurring reservations off and a 15-minute check-in grace period. Pending requests expire at the scheduled start. Administrators book directly. Dates and times use IST. For closures, move affected reservations first or explicitly preserve or cancel each overlap. Suspended leads can be reapproved after a fresh roster check.
+
+## Booking requests and society email
+
+Leads supply a reason of 1–500 characters after trimming. Existing bookings
+without a reason remain valid. Dance floor sharing requires every overlapping
+booking to opt in and each crew to be different. Old bookings are exclusive.
+Blocks still apply. The two music rooms remain exclusive.
+
+The presidency signs in at /practice/login with the society account. The
+server checks both its confirmed email and its provisioned Auth UUID. It can
+review pending requests and approve or reject them. This role is separate
+from the cross-crew control lead and from archive administrators. Never
+store credentials in this repository. If the account is recreated its new
+verified UUID must be reviewed before changing the server binding.
+
+Copy scripts/korus-mail.gs into a private standalone Apps Script project.
+Run setupKorusMail once as the sender. Deploy a web app as the owner with
+access for Anyone. Copy its /exec URL and the generated Script Property
+KORUS_MAIL_SECRET into Worker www secrets KORUS_MAIL_URL and KORUS_MAIL_SECRET.
+Never commit the values. Redeploy the Apps Script version after editing it.
+Requests are signed with HMAC-SHA256 and checked for freshness. The Google
+account sends mail to the fixed KORUS address and may retain copies.
+Ten recipients of the remaining quota are reserved for booking notices.
+Scheduled lead reminders remain a separate integration.
+
+Booking mail runs after a successful database write, once per lead
+submission, including a series. The email links to authenticated review.
+Automatic confirmation still follows the existing manual approval setting.
+If sending fails the request stays saved and visible for review. Do not
+resubmit a reservation to resend an alert. These alerts do not require Cron.
+
+The public footer links to /complaints. The server sends plaintext to the
+fixed society inbox. An optional contact address is unverified. Complaint
+text is not saved in the archive. If delivery is unavailable, members can
+use the direct email link. Confirm receipt with the society separately
+from the script's success response.

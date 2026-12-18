@@ -5,6 +5,16 @@ import './ksac.css'
 export const metadata={title:'About KSAC',description:'Explore the KIIT Student Activity Centre, its societies, campus events and student resources.'}
 
 const site='https://ksac.kiit.ac.in/'
+// Portrait centres in the supplied 1795 × 912 KSAC group image.
+const pillars=[
+  ['Prof. Achyuta Samanta','Our Founder',241,176],
+  ['Prof. (Dr.) Saranjit Singh','Vice-Chancellor',693,176],
+  ['Prof. Jnyana Ranjan Mohanty','Pro-Vice Chancellor-cum-Registrar',1144,176],
+  ['Prof. (Dr.) Samaresh Mishra','Chairperson, KSSCC',1596,176],
+  ['Dr. Hiranmaya Nanda','Associate Dean, KSAC',467,641],
+  ['Dr. Ajit Kumar Pasayat','Associate Dean, KSAC',919,641],
+  ['Ms. Gipsita Nayak','Deputy Director, KSAC',1370,641],
+] as const
 const resources=[
   ['Society directory','kiit-societies/'],['Events and campus news','kiit-student-news/'],
   ['Student achievements','achievements/'],['Student blogs','blogs/'],
@@ -24,6 +34,20 @@ export default function AboutKSAC(){
         <img src="/images/korus/ksac-main.webp" width={1920} height={1080} fetchPriority="high" alt="KSAC representatives presenting the 2026 Leaders Log on stage" />
       </a>
     </header>
+    <section className="ksac-pillars" aria-labelledby="guiding-pillars">
+      <div>
+        <h2 id="guiding-pillars">Our Guiding Pillars</h2>
+        <a href={site}>View on KSAC <ArrowUpRight aria-hidden="true"/></a>
+      </div>
+      <ul>
+        {pillars.map(([name,role,x,y])=><li key={name}>
+          <svg className="pillar-photo" aria-hidden="true" viewBox={`${x-141} ${y-141} 282 282`}>
+            <image href="/images/korus/ksac-pillars.png" width="1795" height="912"/>
+          </svg>
+          <div><h3>{name}</h3><span>{role}</span></div>
+        </li>)}
+      </ul>
+    </section>
     <section><h2>Beyond the classroom</h2><div>
       <p>KSAC gives students a place to try new interests and share their culture. Students also learn to lead by planning workshops, coordinating teams and running events.</p>
       <p>Explore theatre with Kalakaar, photography with Kreative Eye or literature with Kronicle. Campus highlights include KIIT Fest, KIIT International Model United Nations, Kritarth and KIIT Master Chef.</p>

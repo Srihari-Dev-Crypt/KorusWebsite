@@ -39,6 +39,8 @@ export type Booking = {
   in?: number;
   out?: number;
   estimated?: boolean;
+  purpose?: string;
+  shared?: boolean;
   series?: string;
 };
 export type Lead = {
@@ -51,7 +53,7 @@ export type Lead = {
   match: boolean;
   status: string;
 };
-export type Actor = { id: string; email: string; admin: boolean; allCrews?: boolean };
+export type Actor = { id: string; email: string; admin: boolean; allCrews?: boolean; reviewer?: boolean };
 export type Block = {
   id: string;
   room: number;
@@ -209,6 +211,7 @@ export function apply(
   const me = s.leads.find((l) => l.id === a.id),
     admin = a.admin;
   const action = p.action;
+  if (a.reviewer) check(action === "approve" || action === "reject", "Booking decisions only");
   if (action === "apply") {
     check(
       institutional(a.email) && !admin && (!me || me.status === "Rejected"),
@@ -231,7 +234,7 @@ export function apply(
     note(s, now, "admins", "New lead application · " + crews[crew]);
     return;
   }
-  check(admin || me?.status === "Approved", "Approval required");
+  check(admin || a.reviewer || me?.status === "Approved", "Approval required");
   if (action === "read") {
     for (const n of s.notes)
       if (n.user === a.id || (admin && n.user === "admins")) n.read = true;
@@ -298,6 +301,9 @@ export function apply(
         : admin || a.allCrews
           ? num(p.crew, 8)
           : me!.crew;
+    const purpose = action === "move" ? b!.purpose : p.purpose?.trim()
+    if (action === "book" && !admin)
+      check(purpose && purpose.length <= 500, "Enter a booking reason (up to 500 characters).")
     const selected = block
       ? rooms.map((_, i) => i).filter((i) => p["r" + i] === "on")
       : [num(p.room, 2)];
@@ -355,10 +361,12 @@ export function apply(
         const overlap = (x: Block | Booking) =>
           x.room === room && x.start < end && start < x.end;
         const conflict = "Unavailable on " + dateOf(d) + " · " + rooms[room];
+        const shared = !block && room === 2 && (action === "move" ? !!b!.shared : p.shared === "on")
         check(!s.blocks.some(overlap), conflict);
         for (const x of s.slots.filter(
           (x) => active(x) && overlap(x) && !(action === "move" && x === b),
         )) {
+          if (shared && x.shared && x.crew !== crew) continue
           check(block, conflict);
           const choice = p["resolve" + x.id];
           check(
@@ -386,6 +394,8 @@ export function apply(
             room,
             crew,
             series,
+            purpose: purpose?.slice(0,500),
+            shared,
             status:
               action === "move"
                 ? b!.status
@@ -423,10 +433,10 @@ export function apply(
     );
     return;
   }
-  check(b && active(b) && (admin || a.allCrews || b.crew === me?.crew));
+  check(b && active(b) && (admin || a.reviewer || a.allCrews || b.crew === me?.crew));
   if (action === "cancel" && !b.in) b.status = "Cancelled";
   else if (
-    admin &&
+    (admin || a.reviewer) &&
     b.status === "Pending" &&
     ["approve", "reject"].includes(action)
   )
@@ -461,11 +471,12 @@ export function view(s: State, a: Actor, now: number) {
   return {
     now,
     admin,
+    reviewer: !!a.reviewer,
     allCrews: access && !!a.allCrews,
     me,
     email: a.email,
     settings: access ? s.settings : null,
-    slots: !access
+    slots: a.reviewer ? s.slots.filter(b => b.status === "Pending") : !access
       ? []
       : admin
         ? s.slots
@@ -481,6 +492,7 @@ export function view(s: State, a: Actor, now: number) {
                       room: b.room,
                       status: b.status,
                       crew: b.crew,
+                      shared: b.shared,
                     },
                   ]
                 : [],
