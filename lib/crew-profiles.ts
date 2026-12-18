@@ -1,5 +1,6 @@
 import {createClient} from './supabase/server'
 import {configured} from './supabase/config'
+import {prLogos} from './pr-logos'
 
 // Stable profile IDs keep the artwork attached when an admin renames a crew.
 const defaultLogos: Partial<Record<number,string>> = {
@@ -11,7 +12,8 @@ const defaultLogos: Partial<Record<number,string>> = {
   6:'/images/crews/tec.webp',
   7:'/images/crews/navarasa.webp',
   8:'/images/crews/k-kube.webp',
-  9:'/images/korus-logo.png'
+  9:'/images/korus-logo.png',
+  10:prLogos.rnd, 11:prLogos.operations, 12:prLogos.media, 13:prLogos.media
 }
 
 const defaultLeads: Partial<Record<number,string>> = {
@@ -50,7 +52,7 @@ function withPortraits(row: Profile): Profile {
 }
 
 const domains = ['Research and Development (RnD)','Operations','Broadcasting','Graphic Designing']
-  .map((name,index)=>({id:index+10,name,department:'PR',description:'',leads:defaultLeads[index+10] ?? '',logo:'',revision:1}))
+  .map((name,index)=>({id:index+10,name,department:'PR',description:'',leads:defaultLeads[index+10] ?? '',logo:defaultLogos[index+10] ?? '',revision:1}))
 
 export async function profiles(){
   if(!configured) return {rows:[...defaults,...domains].map(withPortraits),online:false,prOnline:false}

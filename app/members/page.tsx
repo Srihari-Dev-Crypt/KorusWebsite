@@ -1,3 +1,4 @@
+import {PrBadge} from '@/components/pr-badge';
 import Form from 'next/form';
 import {Suspense} from 'react';
 import Link from 'next/link';
@@ -29,7 +30,7 @@ async function Results({department,crew,search,page}:{department:string;crew:str
  const rows=data?.rows||[], total=data?.total||0;
  const href=(changes:Record<string,string>)=>'/members?'+new URLSearchParams({department,crew,q:search,...changes});
  return <>
-  {!!data?.crews.length&&<nav className="crew-filters" aria-label={department==='pr'?'Filter by domain':'Filter by crew'}><Link prefetch={false} href={href({crew:'',page:'1',q:''})} aria-current={!crew?'page':undefined}>{department==='pr'?'All domains':'All crews'}</Link>{data.crews.map(c=><Link prefetch={false} key={c.name} href={href({crew:c.name,page:'1',q:''})} aria-current={crew===c.name?'page':undefined}>{c.name}<span>{c.count}</span></Link>)}</nav>}
+  {!!data?.crews.length&&<nav className="crew-filters" aria-label={department==='pr'?'Filter by domain':'Filter by crew'}><Link prefetch={false} href={href({crew:'',page:'1',q:''})} aria-current={!crew?'page':undefined}>{department==='pr'?'All domains':'All crews'}</Link>{data.crews.map(c=><Link prefetch={false} key={c.name} href={href({crew:c.name,page:'1',q:''})} aria-current={crew===c.name?'page':undefined}>{department==='pr' && <PrBadge name={c.name}/>}{c.name}<span>{c.count}</span></Link>)}</nav>}
   <Form prefetch={false} scroll={false} className="member-search" action="/members"><input name="department" type="hidden" value={department}/><input name="crew" type="hidden" value={crew}/><input aria-label="Search members by name" name="q" defaultValue={search} key={search} placeholder="Search by name"/><button>Search</button>{search&&<Link prefetch={false} href={href({q:'',page:'1'})}>Clear search</Link>}</Form>
   <div className="member-results"><h2>{crew||(department==='pr'?'Public relations':department==='music'?'Music members':'Dance members')}</h2><span>{total} {total===1?'member':'members'}{search?' matching your search':''}</span></div>
   {!data?.can_view_rolls&&<p className="member-privacy">Names and {department==='pr'?'roles':'crews'} are open to everyone. <Link prefetch={false} href="/login">Sign in</Link> to view roll numbers.</p>}

@@ -12,7 +12,7 @@ const sides=['Music','Dance','Public Relations']
 function prDiscs(crews:Profile[]):Profile[]{
   return ['RnD','Operations','Media','Graphic Designing'].map((name,i)=>{
     const profile=crews.find(c=>c.department==='PR'&&c.id===10+i)
-    return {id:profile?.id??100+i,name,department:'Public Relations',logo:'/images/korus-logo.png',
+    return {id:profile?.id??100+i,name,department:'Public Relations',logo:profile?.logo || '/images/korus-logo.png',
       description:profile?.description||'',leads:profile?.leads||'',portraits:profile?.portraits,revision:profile?.revision??1}
   })
 }

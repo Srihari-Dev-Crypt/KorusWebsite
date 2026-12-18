@@ -55,6 +55,9 @@
 .cd-body[data-art$="/infinity-melody.webp"]{--art-scale:1.27}
 .cd-body[data-art$="/individual-music.webp"]{--art-scale:1.12}
 .cd-body[data-art$="/korus-logo.png"]{--art-scale:1.18}
+.cd-body[data-art*="/crews/pr-"]{--art-scale:.84}
+.cd-body[data-art*="/crews/pr-"] :is(.cd-print,.cd-reverse){background:#121212}
+.cd-body[data-art*="/crews/pr-"] img{clip-path:inset(.4%)}
 .cd-body[data-art$="/k-kube.webp"]{--art-scale:.94}
 .cd-print:after{content:"";background:radial-gradient(circle,transparent 55%,#0002 59%,#000c 65%,#000e 71%)}
 .cd-print svg,.cd-body small{z-index:1;color:white;text-shadow:0 2px 5px #0009}

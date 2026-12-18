@@ -9,6 +9,7 @@
 .crew-mark {width:clamp(64px,9vw,120px);aspect-ratio:1;align-self:flex-start;flex:none;display:grid;place-items:center;background:var(--selected);color:var(--accent);font:700 clamp(24px,3vw,42px) var(--display);border-radius:50%}
 .crew-mark:has(img) {background:transparent}
 .crew-mark img {width:100%;height:100%;object-fit:contain}
+.crew-mark img[src*="/crews/pr-"] {clip-path:inset(.4% round 10%)}
 .crew-cards h3 {font:700 clamp(26px,2.4vw,38px)/1.05 var(--display);margin:0}
 .crew-cards p {color:var(--muted);white-space:pre-line;font-size:15px;line-height:1.5;margin:10px 0 0}
 .crew-cards strong {display:block;margin-top:24px;text-transform:uppercase;font-size:11px;letter-spacing:.13em}
