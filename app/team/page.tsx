@@ -1,4 +1,5 @@
 import {profiles} from '@/lib/crew-profiles'
+import {ContactPhoto, type Contact} from './contact-photo'
 import './team.css'
 
 export const metadata = {title: 'The Team · KORUS'}
@@ -20,12 +21,12 @@ const deputies: Person[] = [
   {name:'Sai Swarup Mishra', photo:'sai-swarup-mishra', zoom:2.05, focus:'47% 22%'},
 ]
 
-function Portrait({name,photo,zoom=1,focus,role}:Person & {role:string}) {
+function Portrait({name,photo,zoom=1,focus,role,contact}:Person & {role:string,contact?:Contact}) {
+  const image=photo ? <img src={photo} alt="" loading="lazy" style={{transform:'scale('+zoom+')',transformOrigin:focus}}/>
+    : <span>{name.split(/\s+/).map(word=>word[0]).join('')}</span>
   return <li>
-    <div className="team-photo" aria-hidden="true">
-      {photo ? <img src={photo} alt="" loading="lazy" style={{transform:'scale('+zoom+')',transformOrigin:focus}}/>
-        : <span>{name.split(/\s+/).map(word=>word[0]).join('')}</span>}
-    </div>
+    {contact ? <ContactPhoto name={name} role={role} contact={contact}>{image}</ContactPhoto>
+      : <div className="team-photo" aria-hidden="true">{image}</div>}
     <strong>{name}</strong>
     <small>{role}</small>
   </li>
@@ -33,6 +34,8 @@ function Portrait({name,photo,zoom=1,focus,role}:Person & {role:string}) {
 
 export default async function Team(){
   const {rows}=await profiles()
+  const contacts = new Map(Object.entries<Contact>(JSON.parse(process.env.KORUS_TEAM_CONTACTS || '{}'))
+    .map(([name,value])=>[name.toLowerCase(),value] as const))
   return <div className="team-page">
     <header>
       <p className="pub-kicker">KORUS / 2026–27</p>
@@ -48,7 +51,7 @@ export default async function Team(){
     {([['President',presidents],['Vice President',deputies]] as const).map(([role,people],i)=>
       <section key={role}>
         <h2><span>0{i+2}</span>{role}s</h2>
-        <ul>{people.map(person=><Portrait key={person.name} {...person} role={role}
+        <ul>{people.map(person=><Portrait key={person.name} {...person} role={role} contact={contacts.get(person.name.toLowerCase())}
           photo={person.photo && '/images/team/'+person.photo+'.webp'}/>)}</ul>
       </section>)}
     <section>
@@ -59,7 +62,7 @@ export default async function Team(){
           row.leads.split(/\r?\n/).map(n=>n.trim()).filter(Boolean).map(name=>{
             const photo=row.portraits?.find(p=>p.name===name.toLowerCase())?.src
             const bibek=photo?.endsWith('/bibek-bhadra.jpg')
-            return <Portrait key={row.id+'-'+name} name={name} role={row.name+' · Crew Lead'}
+            return <Portrait key={row.id+'-'+name} name={name} role={row.name+' · Crew Lead'} contact={contacts.get(name.toLowerCase())}
               photo={photo} zoom={bibek?1.85:1} focus={bibek?'50% 33%':undefined}/>
           })
         )}</ul>
