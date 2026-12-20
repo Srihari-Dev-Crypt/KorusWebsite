@@ -9,8 +9,8 @@ const presidents: Person[] = [
   {name:'Brhadyuti Bhattacharjee', photo:'brhadyuti', zoom:2.35, focus:'53% 76%'},
   {name:'Shaurya Amit Srivastava', photo:'shaurya', zoom:1.18},
   {name:'Siddhant Kumar Jha', photo:'siddhant', zoom:1.35, focus:'36% 15%'},
-  {name:'Sanusmita Mohapatra'},
-  {name:'Krishi Jaiswal'},
+  {name:'Sanusmita Mohapatra', photo:'sanusmita', zoom:1.85, focus:'69% 34%'},
+  {name:'Krishi Jaiswal', photo:'krishi', zoom:2.35, focus:'61% 82%'},
 ]
 const deputies: Person[] = [
   {name:'Ashirbad Mohanty', photo:'ashirbad', zoom:1.32, focus:'62% 25%'},
@@ -57,6 +57,23 @@ export default async function Team(){
           })
         )}</ul>
       </div>)}
+    </section>
+    <section aria-labelledby="developer">
+      <h2 id="developer"><span>04</span>Developer</h2>
+      <div className="developer-note">
+        <figure>
+          <img src="/images/team/srihari-venkataramanan.jpg" alt="Srihari Venkataramanan performing on stage" loading="lazy"/>
+          <figcaption><strong>Srihari Venkataramanan</strong></figcaption>
+        </figure>
+        <div>
+          <h3>A note from the developer</h3>
+          <p>I thought the hardest part of building this website would be getting everything to work. It turns out it was knowing what to write here, at the end of a page full of people I’m going to miss.</p>
+          <p>Years from now, I think I’ll miss the ordinary evenings most. Someone asking for one more run-through. Everyone laughing halfway through it. Rehearsal finally ending, and somehow none of us being in a hurry to leave.</p>
+          <p>To everyone who made KORUS feel like home, thank you. Every time you sent me a photo, spotted a mistake or told me you were excited to see this site come together, you gave me another reason to keep going. Building it was my way of giving a little of that love back.</p>
+          <p>If you were there, I hope you find a photo that makes you smile and send it to someone you haven’t spoken to in a while. If you’re meeting us for the first time, I hope you enjoy looking around. And if you ever walk into a KORUS rehearsal, I hope you find your own reasons to stay a little longer.</p>
+          <p>With all my heart,<br/><b>Srihari</b></p>
+        </div>
+      </div>
     </section>
   </div>
 }

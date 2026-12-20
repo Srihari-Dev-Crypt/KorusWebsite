@@ -4,7 +4,7 @@ import {prLogos} from './pr-logos'
 
 // Stable profile IDs keep the artwork attached when an admin renames a crew.
 const defaultLogos: Partial<Record<number,string>> = {
-  1:'/images/crews/individual-music.webp',
+  1:'/images/crews/individual-music.png',
   2:'/images/crews/karwaan.webp',
   3:'/images/crews/klavier.webp',
   4:'/images/crews/infinity-melody.webp',

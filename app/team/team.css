@@ -15,6 +15,12 @@
 .team-page li{overflow-wrap:anywhere;text-wrap:balance}
 .team-page strong{display:block;font-size:clamp(16px,1.4vw,23px);line-height:1.25;margin:15px 0 6px}
 .team-page small{display:block;color:#c3c3b9;font-size:clamp(13px,1vw,16px);line-height:1.45}
+.developer-note{display:grid;grid-template-columns:minmax(220px,30%) minmax(0,62ch);gap:clamp(28px,5vw,86px);align-items:center;font-size:clamp(16px,1.32vw,21px);line-height:1.65}
+.developer-note img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 35%;border-radius:6px}
+.developer-note h3{margin:0 0 18px}
+.developer-note p+p{margin-top:1em}
+.developer-note b{color:var(--accent)}
+@media(max-width:720px){.developer-note{grid-template-columns:1fr}.developer-note figure{max-width:340px}}
 @media(max-width:900px){.team-page ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:650px){
   .team-page header{display:block}
