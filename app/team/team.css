@@ -1,0 +1,23 @@
+.team-page{padding:clamp(40px,5vw,84px) 5vw 90px}
+.team-page header{display:grid;gap:18px}
+.team-page .pub-kicker{grid-column:1/-1;color:var(--accent)}
+.team-page h1,.team-page h2{font:700 clamp(68px,8vw,132px)/1 var(--display);text-transform:uppercase}
+.team-page h1 span,.team-page h2 span,.team-page h3{color:var(--accent)}
+.team-page section{border-top:1px solid #ffffff38;margin-top:clamp(38px,4vw,72px);padding-top:28px}
+.team-page h2{display:flex;align-items:start;gap:14px;font-size:clamp(34px,3.6vw,58px);margin-bottom:28px}
+.team-page h2 span,.team-page h3{font:600 14px/1.6 monospace;letter-spacing:.1em;text-transform:uppercase}
+.team-page h3{margin:36px 0 18px}
+.team-page ul{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:32px clamp(16px,2vw,36px)}
+.team-photo{aspect-ratio:1;overflow:hidden;display:grid;place-items:center;border-radius:6px;background:repeating-radial-gradient(circle,#252923 0 2px,#1b1e19 3px 5px)}
+.team-photo span{display:grid;place-items:center;width:56%;aspect-ratio:1;border-radius:50%;background:var(--accent);color:#161715;font:700 clamp(32px,4vw,68px)/1 var(--display)}
+.team-photo img{width:100%;height:100%;object-fit:cover;min-height:0}
+.team-photo img[src$="/bibek-bhadra.jpg"]{object-position:center top}
+.team-page li{overflow-wrap:anywhere;text-wrap:balance}
+.team-page strong{display:block;font-size:clamp(16px,1.4vw,23px);line-height:1.25;margin:15px 0 6px}
+.team-page small{display:block;color:#c3c3b9;font-size:clamp(13px,1vw,16px);line-height:1.45}
+@media(max-width:900px){.team-page ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:650px){
+  .team-page header{display:block}
+  .team-page h1{margin:14px 0}
+  .team-page ul{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:24px}
+}
