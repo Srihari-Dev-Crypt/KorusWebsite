@@ -75,9 +75,9 @@ export default async function Team(){
         <div>
           <h3>A note from the developer</h3>
           <p>I thought the hardest part of building this website would be getting everything to work. It turns out it was knowing what to write here, at the end of a page full of people I’m going to miss.</p>
-          <p>Years from now, I think I’ll miss the ordinary evenings most. Someone asking for one more run-through. Everyone laughing halfway through it. Rehearsal finally ending, and somehow none of us being in a hurry to leave.</p>
-          <p>To everyone who made KORUS feel like home, thank you. Every time you sent me a photo, spotted a mistake or told me you were excited to see this site come together, you gave me another reason to keep going. Building it was my way of giving a little of that love back.</p>
-          <p>If you were there, I hope you find a photo that makes you smile and send it to someone you haven’t spoken to in a while. If you’re meeting us for the first time, I hope you enjoy looking around. And if you ever walk into a KORUS rehearsal, I hope you find your own reasons to stay a little longer.</p>
+          <p>Have you ever heard the first few seconds of a song and suddenly remembered exactly where you were and who you were with? That’s what happens to me when I look through these photos. I can almost hear the crowd again.</p>
+          <p>Maybe you were in that crowd, cheering for a friend. Maybe you’re here because you’re wondering what it would feel like to step onto that stage yourself. Either way, I’m glad you found us.</p>
+          <p>Thank you to everyone who shared a memory or helped me tell our story, and to you for taking the time to explore it. I hope you leave here with a smile, a song stuck in your head, or the courage to turn up for that first audition.</p>
           <p>With all my heart,<br/><b>Srihari</b></p>
         </div>
       </div>
