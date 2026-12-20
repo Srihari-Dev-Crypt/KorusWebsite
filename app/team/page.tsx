@@ -7,9 +7,9 @@ export const dynamic = 'force-dynamic'
 type Person = {name:string, photo?:string, zoom?:number, focus?:string}
 const presidents: Person[] = [
   {name:'Brhadyuti Bhattacharjee', photo:'brhadyuti', zoom:2.35, focus:'53% 76%'},
+  {name:'Sanusmita Mohapatra', photo:'sanusmita', zoom:1.85, focus:'69% 34%'},
   {name:'Shaurya Amit Srivastava', photo:'shaurya', zoom:1.18},
   {name:'Siddhant Kumar Jha', photo:'siddhant', zoom:1.35, focus:'36% 15%'},
-  {name:'Sanusmita Mohapatra', photo:'sanusmita', zoom:1.85, focus:'69% 34%'},
   {name:'Krishi Jaiswal', photo:'krishi', zoom:2.35, focus:'61% 82%'},
 ]
 const deputies: Person[] = [
