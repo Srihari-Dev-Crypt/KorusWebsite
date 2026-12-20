@@ -17,7 +17,7 @@ const deputies: Person[] = [
   {name:'Astriti Chowdhary', photo:'astriti', zoom:2.25, focus:'47% 39%'},
   {name:'Dipanjan Chakraborty', photo:'dipanjan', zoom:1.65, focus:'58% 67%'},
   {name:'Prabin Kumar Bal', photo:'prabin'},
-  {name:'Sai Swarup Mishra'},
+  {name:'Sai Swarup Mishra', photo:'sai-swarup-mishra', zoom:2.05, focus:'47% 22%'},
 ]
 
 function Portrait({name,photo,zoom=1,focus,role}:Person & {role:string}) {
