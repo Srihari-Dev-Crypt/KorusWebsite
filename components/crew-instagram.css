@@ -1,0 +1,6 @@
+a.crew-social:link,a.crew-social:visited{
+  display:inline-flex;align-items:center;gap:6px;width:fit-content;max-width:100%;
+  padding:10px 0;margin-bottom:14px;border:0;color:var(--accent);
+  font-size:16px;text-transform:none;overflow-wrap:anywhere
+}
+a.crew-social:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:4px}

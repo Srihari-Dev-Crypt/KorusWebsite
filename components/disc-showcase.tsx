@@ -6,6 +6,7 @@ import {useEntrance} from './site-entrance'
 import type {Profile} from '@/lib/crew-profiles'
 import './disc-showcase.css'
 import {CrewLeads} from './crew-leads'
+import {CrewInstagram} from './crew-instagram'
 
 const sides=['Music','Dance','Public Relations']
 // Media is a showcase entry, separate from the individual PR directory domains.
@@ -242,6 +243,7 @@ export function DiscShowcase({crews}:{crews:Profile[]}){
     {open?<div className="cd-details">
       <button className="cd-close" onClick={()=>flip(false)}><X size={17}/> Back to collection</button>
       <p>{crew.description||(pr?'Domain introduction coming soon.':'Crew introduction coming soon.')}</p>
+      <CrewInstagram id={crew.id}/>
       <small>{pr && crew.name==='Media'?'Broadcasting leads':'Crew leads'}</small><CrewLeads crew={crew}/>
       {pr?<><Link href="/our-crews#pr">Explore Public Relations <ArrowUpRight/></Link>
       <Link href="/gallery">View gallery <ArrowUpRight/></Link></>:<>

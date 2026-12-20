@@ -90,6 +90,7 @@ body:has(dialog[open]) .cd-print{animation-play-state:paused!important}
 .cd-details{position:relative;width:38%;padding-bottom:60px;animation:cd-in .55s .32s var(--ease) backwards;overflow-wrap:anywhere}
 .cd-details p{white-space:pre-line;line-height:1.6;margin:20px 0;color:#ddd}
 .cd-details small{color:var(--accent)}
+.cd-details > small{display:block}
 .cd-details a{padding:14px 0;border-top:1px solid #444;justify-content:space-between}
 @keyframes cd-turn{to{transform:rotate(360deg)}}
 @keyframes cd-in{from{opacity:0;transform:translateY(15px)}}

@@ -1,5 +1,6 @@
 import {profiles} from '@/lib/crew-profiles'
 import {CrewLeads} from '@/components/crew-leads'
+import {CrewInstagram} from '@/components/crew-instagram'
 import {DomainFilter} from './domain-filter'
 
 
@@ -23,6 +24,7 @@ export default async function Crews(){
             <div>
               <h3>{row.name}</h3>
               <p>{row.description || (section==='PR'?'Domain description coming soon.':'Crew introduction coming soon.')}</p>
+              <CrewInstagram id={row.id}/>
               <strong>Crew leads</strong>
               <CrewLeads crew={row}/>
             </div>
