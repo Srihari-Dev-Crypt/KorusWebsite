@@ -14,7 +14,8 @@ jobs:
           cache: npm
       - uses: supabase/setup-cli@v1
         with:
-          version: latest
+          # Match the local stack configuration. CLI 3 renamed [inbucket].
+          version: '2.78.1'
       - run: npm ci
       - run: npm audit --audit-level=moderate
       - run: npm run test:security

@@ -75,9 +75,10 @@ export default async function Team(){
         <div>
           <h3>A note from the developer</h3>
           <p>I thought the hardest part of building this website would be getting everything to work. It turns out it was knowing what to write here, at the end of a page full of people I’m going to miss.</p>
-          <p>Have you ever heard the first few seconds of a song and suddenly remembered exactly where you were and who you were with? That’s what happens to me when I look through these photos. I can almost hear the crowd again.</p>
-          <p>Maybe you were in that crowd, cheering for a friend. Maybe you’re here because you’re wondering what it would feel like to step onto that stage yourself. Either way, I’m glad you found us.</p>
-          <p>Thank you to everyone who shared a memory or helped me tell our story, and to you for taking the time to explore it. I hope you leave here with a smile, a song stuck in your head, or the courage to turn up for that first audition.</p>
+          <p>I’ve scrolled through this page more times than I can count. At first, I was checking the spelling of everyone’s names and making sure the photos looked right. Somewhere along the way, I started taking my time.</p>
+          <p>I think what I’ll miss most is how easy it was to see everyone. We’d finish rehearsal, say goodbye and walk out knowing we’d probably do it all again tomorrow. I never gave that last part much thought until now.</p>
+          <p>To everyone who made those ordinary days mean so much to me, thank you. I’m glad I got to build this little corner of the internet for us. I like knowing that years from now, when I want to see us all together again, I’ll know exactly where to look.</p>
+          <p>And if this is your first time here, I’m glad you stopped by. I hope you enjoy getting to know us. Maybe one day you’ll come back looking for a familiar face, and yours will be up there too.</p>
           <p>With all my heart,<br/><b>Srihari</b></p>
         </div>
       </div>
