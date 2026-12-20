@@ -38,14 +38,21 @@ export default async function Team(){
       <p className="pub-kicker">KORUS / 2026–27</p>
       <h1>The Team<span>.</span></h1>
     </header>
+    <section>
+      <h2><span>01</span>Faculty In-Charge</h2>
+      <ul className="team-faculty">
+        <Portrait name="Dr. Santosh Ku. Nayak" role="FIC" photo="/images/team/santosh-ku-nayak.webp"/>
+        <Portrait name="Dr. Barsha Baishali Parida" role="FIC" photo="/images/team/barsha-baishali-parida.webp"/>
+      </ul>
+    </section>
     {([['President',presidents],['Vice President',deputies]] as const).map(([role,people],i)=>
       <section key={role}>
-        <h2><span>0{i+1}</span>{role}s</h2>
+        <h2><span>0{i+2}</span>{role}s</h2>
         <ul>{people.map(person=><Portrait key={person.name} {...person} role={role}
           photo={person.photo && '/images/team/'+person.photo+'.webp'}/>)}</ul>
       </section>)}
     <section>
-      <h2><span>03</span>Crew Leads</h2>
+      <h2><span>04</span>Crew Leads</h2>
       {['Dance','Music','PR'].map(department=><div key={department}>
         <h3>{department==='PR'?'Public Relations':department+' Crews'}</h3>
         <ul>{rows.filter(row=>row.department===department).flatMap(row=>
@@ -59,7 +66,7 @@ export default async function Team(){
       </div>)}
     </section>
     <section aria-labelledby="developer">
-      <h2 id="developer"><span>04</span>Developer</h2>
+      <h2 id="developer"><span>05</span>Developer</h2>
       <div className="developer-note">
         <figure>
           <img src="/images/team/srihari-venkataramanan.jpg" alt="Srihari Venkataramanan performing on stage" loading="lazy"/>
