@@ -24,11 +24,11 @@ jobs:
       - name: Configure ephemeral test stack
         shell: bash
         run: |
-          eval "$(supabase status -o env | sed -nE '/^(ANON_KEY|API_URL|SERVICE_ROLE_KEY)=/p')"
-          echo "::add-mask::$SERVICE_ROLE_KEY"
+          eval "$(supabase status -o env | sed -nE '/^(ANON_KEY|API_URL)=/p')"
+          : "${API_URL:?Missing local API URL}" "${ANON_KEY:?Missing local anonymous key}"
           echo "NEXT_PUBLIC_SUPABASE_URL=$API_URL" >> "$GITHUB_ENV"
           echo "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=$ANON_KEY" >> "$GITHUB_ENV"
-          echo "TEST_LOCAL_SERVICE_KEY=$SERVICE_ROLE_KEY" >> "$GITHUB_ENV"
+          echo "TEST_LOCAL_REALTIME=true" >> "$GITHUB_ENV"
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: npm run test:browser

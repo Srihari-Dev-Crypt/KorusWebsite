@@ -1,11 +1,16 @@
 import {test,expect} from '@playwright/test';
+test.beforeEach(async({page})=>{
+ await page.route('**/api/recruitment',r=>r.fulfill({json:{announcement:null}}));
+});
 test('crew collection responds and keeps archive links and Back usable',async({page})=>{
  await page.goto('/');
  const headline=page.locator('.disc-show h1');
  await expect(headline).toBeVisible();
- await page.getByRole('button',{name:'Pause rotation'}).click();
+ await expect(page.locator('.disc-show')).toHaveAttribute('data-play','true',{timeout:10000});
+ await page.getByRole('button',{name:'Pause rotation'}).press('Enter');
+ await expect(page.getByRole('button',{name:'Play rotation'})).toBeVisible();
  const first=await headline.innerText();
- await page.getByRole('button',{name:'Next crew'}).click();
+ await page.getByRole('button',{name:'Next crew'}).press('Enter');
  await expect(headline).not.toHaveText(first,{useInnerText:true});
  const music=page.locator('.pub-home .pub-event-photo').first();
  await music.focus();await music.press('Enter');

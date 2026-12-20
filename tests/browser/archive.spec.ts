@@ -1,8 +1,12 @@
 import {test,expect} from '@playwright/test'
+test.beforeEach(async({page})=>{
+ await page.route('**/api/recruitment',r=>r.fulfill({json:{announcement:null}}))
+})
 
 test('public homepage, keyboard search, archive navigation and anonymous access',async({page})=>{
  await page.goto('/')
- await expect(page.getByRole('heading',{name:'WE MAKE OUR OWN NOISE.'})).toBeVisible()
+ await expect(page.locator('.disc-show h1')).toBeVisible()
+ await expect(page.locator('.entrance-skip')).toBeHidden({timeout:10000})
  await page.keyboard.press('Control+k')
  const dialog=page.getByRole('dialog',{name:'Search the archive'})
  await expect(dialog).toBeVisible()
@@ -11,8 +15,8 @@ test('public homepage, keyboard search, archive navigation and anonymous access'
  await expect(dialog.getByText(/No matches|unavailable/)).toBeVisible()
  await page.keyboard.press('Escape')
  await expect(dialog).toBeHidden()
- await page.getByRole('link',{name:'Explore performances',exact:true}).click()
- await expect(page).toHaveURL(/\/performances$/)
+ await page.getByRole('link',{name:'All events',exact:true}).click()
+ await expect(page).toHaveURL(/\/events$/)
  await expect(page.locator('main h1')).toBeVisible()
  await page.goto('/admin')
  await expect(page).toHaveURL(/\/login/)
@@ -31,7 +35,7 @@ test('mobile archive stays within viewport and supports drawer navigation',async
  await expect(menu).toBeHidden()
 })
 test('archive sections, analytics and custom 404 render',async({page})=>{
- for (const path of ['/music','/dance','/events','/performers','/crews','/songs','/analytics']){
+ for (const path of ['/events','/performers','/crews','/songs','/analytics']){
   const res=await page.goto(path)
   expect(res?.status(),path).toBe(200)
   await expect(page.locator('main h1')).toBeVisible()
