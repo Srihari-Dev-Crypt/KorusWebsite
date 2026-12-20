@@ -1,4 +1,8 @@
 import {test,expect} from '@playwright/test';
+// Recruitment has its own suite. Keep its modal from covering department links.
+test.beforeEach(async({page})=>{
+ await page.route('**/api/recruitment',route=>route.fulfill({json:{announcement:null}}));
+});
 test('animated department navigation remain usable',async({page})=>{
  await page.goto('/songs?department=music');
  const tabs=page.getByRole('navigation',{name:'Song departments'});
