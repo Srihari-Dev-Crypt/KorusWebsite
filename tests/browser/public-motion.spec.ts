@@ -15,7 +15,7 @@ test('reduced motion removes animated feedback on mobile',async({page})=>{
  const marker=page.locator('.department-indicator');await expect(marker).toBeVisible();
  expect(await marker.evaluate(e=>getComputedStyle(e).transitionDuration)).toBe('0s');
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
- await page.goto('/');await expect(page.locator('.pub-opening h1')).toBeVisible();
+ await page.goto('/');await expect(page.locator('.disc-show h1')).toBeVisible();
  await page.locator('.pub-section-head').first().scrollIntoViewIfNeeded();
  expect(await page.locator('.pub-section-head').first().evaluate(e=>e.getAnimations().length)).toBe(0);
 });

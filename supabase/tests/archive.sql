@@ -7,6 +7,7 @@ begin
  begin execute statement; exception when insufficient_privilege then return; end;
  raise exception 'Expected permission denied: %',statement;
 end $$;
+grant execute on function pg_temp.check_archive(boolean,text), pg_temp.must_deny(text) to anon, authenticated;
 insert into auth.users(id,email_confirmed_at) values('48772def-5db2-4917-aefb-f8de54ab0001',now());
 insert into auth.sessions(id,user_id) values('48772def-5db2-4917-aefb-f8de54ab0002','48772def-5db2-4917-aefb-f8de54ab0001');
 insert into public.user_roles values('48772def-5db2-4917-aefb-f8de54ab0001','admin');

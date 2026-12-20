@@ -7,6 +7,7 @@ create function pg_temp.expect(actual boolean, label text) returns void language
 begin
  if actual is distinct from true then raise exception 'Public archive contract failed: %', label; end if;
 end $$;
+grant execute on function pg_temp.fixture_id(integer), pg_temp.expect(boolean,text) to anon;
 
 insert into public.events(id,name,event_date,published) values
 (pg_temp.fixture_id(1),'Contract test event','2025-05-23',true),
