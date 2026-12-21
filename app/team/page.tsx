@@ -1,4 +1,5 @@
 import {profiles} from '@/lib/crew-profiles'
+import {ArrowUpRight, Phone} from 'lucide-react'
 import {ContactPhoto, type Contact} from './contact-photo'
 import './team.css'
 
@@ -36,6 +37,8 @@ export default async function Team(){
   const {rows}=await profiles()
   const contacts = new Map(Object.entries<Contact>(JSON.parse(process.env.KORUS_TEAM_CONTACTS || '{}'))
     .map(([name,value])=>[name.toLowerCase(),value] as const))
+  const developerName='Srihari Venkataramanan'
+  const developer=contacts.get(developerName.toLowerCase())
   return <div className="team-page">
     <header>
       <p className="pub-kicker">KORUS / 2026–27</p>
@@ -73,7 +76,18 @@ export default async function Team(){
       <div className="developer-note">
         <figure>
           <img src="/images/team/srihari-venkataramanan.jpg" alt="Srihari Venkataramanan performing on stage" loading="lazy"/>
-          <figcaption><strong>Srihari Venkataramanan</strong></figcaption>
+          <figcaption>
+            <strong>{developerName}</strong>
+            {developer && <div className="developer-contact">
+              <a href={`https://www.instagram.com/${developer.ig}/`} target="_blank" rel="noopener noreferrer"
+                aria-label={`Instagram @${developer.ig}`}>
+                @{developer.ig} <ArrowUpRight size={17} aria-hidden="true"/>
+              </a>
+              <a href={`tel:${developer.phone}`}>
+                <Phone size={15} aria-hidden="true"/> +91 {developer.phone.slice(3,8)} {developer.phone.slice(8)}
+              </a>
+            </div>}
+          </figcaption>
         </figure>
         <div>
           <h3>A note from the developer</h3>

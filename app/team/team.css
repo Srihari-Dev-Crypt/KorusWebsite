@@ -41,6 +41,9 @@ html:has(.team-contact[open]){overflow:hidden}
 .developer-note h3{margin:0 0 18px}
 .developer-note p+p{margin-top:1em}
 .developer-note b{color:var(--accent)}
+.developer-contact{display:grid;justify-items:start;font-size:16px}
+.developer-contact a{display:flex;align-items:center;gap:8px;min-height:44px;color:var(--accent);text-decoration:none}
+.developer-contact a:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:4px}
 @media(max-width:720px){.developer-note{grid-template-columns:1fr}.developer-note figure{max-width:340px}}
 @media(max-width:900px){.team-page ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:650px){
