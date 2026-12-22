@@ -230,3 +230,11 @@
 .public-site .ar-hero.ar-section-songs:before{background-image:url('/images/korus/spotlight.webp')}
 .public-site .ar-hero.ar-section-performers:before{background-image:url('/images/korus/ceremony.webp')}
 .public-site .ar-hero.ar-section-events:before{background-image:url('/images/korus/audience.webp')}
+
+@media (prefers-reduced-motion: no-preference) {
+  .public-site .ksac-photo {overflow:hidden}
+  .pub-collective-photo > img,.pub-event-photo > img,.public-site .ar-hero::before,.public-site .ksac-photo > img {
+    translate:0 var(--photo-shift,0%);
+    scale:1.13;
+  }
+}
