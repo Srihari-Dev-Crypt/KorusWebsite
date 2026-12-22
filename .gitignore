@@ -14,3 +14,4 @@ next-env.d.ts
 .wrangler/
 .dev.vars*
 .tmp/
+docs/security-exposure-audit-*.md

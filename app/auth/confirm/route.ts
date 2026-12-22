@@ -2,6 +2,13 @@ import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "../../../lib/supabase/server";
 import { configured } from "../../../lib/supabase/config";
 
+function confirmationRedirect(destination: URL) {
+  const response = NextResponse.redirect(destination);
+  response.headers.set("Cache-Control", "private, no-store");
+  response.headers.set("Referrer-Policy", "no-referrer");
+  return response;
+}
+
 export async function GET(request: NextRequest) {
   const params = request.nextUrl.searchParams;
   const token = params.get("token_hash");
@@ -24,11 +31,11 @@ export async function GET(request: NextRequest) {
     ) {
       const { error } = await db.auth.verifyOtp({ token_hash: token, type });
       if (!error)
-        return NextResponse.redirect(
+        return confirmationRedirect(
           type === "invite" ? new URL("/login?step=reset", request.url) : next,
         );
     } else if (code && !(await db.auth.exchangeCodeForSession(code)).error)
-      return NextResponse.redirect(next);
+      return confirmationRedirect(next);
   }
-  return NextResponse.redirect(new URL("/login?notice=expired", request.url));
+  return confirmationRedirect(new URL("/login?notice=expired", request.url));
 }

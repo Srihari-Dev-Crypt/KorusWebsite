@@ -11,7 +11,7 @@
     "test:db": "node scripts/test-db.mjs",
     "build:cloudflare": "node scripts/patch-cloudflare.mjs && opennextjs-cloudflare build",
     "deploy:cloudflare": "npm run build:cloudflare && opennextjs-cloudflare deploy",
-    "test:security": "node --experimental-strip-types --test tests/security/request.test.ts"
+    "test:security": "node --experimental-strip-types --test tests/security/request.test.ts tests/security/public-contacts.test.ts tests/practice-login.test.ts tests/practice.test.ts tests/society-mail.test.mjs"
   },
   "dependencies": {
     "@fontsource/barlow-condensed": "^5.3.0",

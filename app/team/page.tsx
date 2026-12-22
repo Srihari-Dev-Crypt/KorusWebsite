@@ -1,6 +1,7 @@
 import {profiles} from '@/lib/crew-profiles'
 import {ArrowUpRight, Phone} from 'lucide-react'
 import {ContactPhoto, type Contact} from './contact-photo'
+import {publicContacts} from '@/lib/security/public-contacts'
 import './team.css'
 
 export const metadata = {title: 'The Team · KORUS'}
@@ -35,8 +36,7 @@ function Portrait({name,photo,zoom=1,focus,role,contact}:Person & {role:string,c
 
 export default async function Team(){
   const {rows}=await profiles()
-  const contacts = new Map(Object.entries<Contact>(JSON.parse(process.env.KORUS_TEAM_CONTACTS || '{}'))
-    .map(([name,value])=>[name.toLowerCase(),value] as const))
+  const contacts = publicContacts(process.env.KORUS_TEAM_CONTACTS)
   const developerName='Srihari Venkataramanan'
   const developer=contacts.get(developerName.toLowerCase())
   return <div className="team-page">
