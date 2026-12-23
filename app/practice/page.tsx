@@ -270,7 +270,7 @@ export default function Practice() {
       {d===null&&<section className="ph-access">
         <small>01 / Crew leads & presidency</small>
         <h2>{changeRequired?'Choose a new password':'Practice sign in'}</h2>
-        <p>{changeRequired?'Replace your temporary password before opening the schedule. Use a unique passphrase of 15–128 characters.':'Use your approved email address and the password issued by your administrator.'}</p>
+        <p>{changeRequired?'Replace your temporary password before opening the schedule. Use a unique passphrase of 15–128 characters.':'Use your approved email address and password.'}</p>
         <form key={String(changeRequired)} onSubmit={async e=>{
           e.preventDefault()
           const f=new FormData(e.currentTarget),email=String(f.get('email')||'').trim().toLowerCase(),password=String(f.get('password'))
@@ -286,7 +286,7 @@ export default function Practice() {
         {changeRequired&&<label>Confirm new password<input type="password" name="confirm" autoComplete="new-password" required/></label>}
         <button disabled={busy} className="ph-primary">{changeRequired?'Save and continue':'Sign in'} <ArrowUpRight size={18}/></button>
         </form>
-        {!changeRequired&&<><p>First visit or lost access? Ask your administrator for a temporary password.</p><a href="/login?next=practice">Administrator sign-in <ArrowUpRight size={16}/></a></>}
+        {!changeRequired&&<><p><a href="/login?step=forgot&next=practice">Forgot password?</a></p><p>First visit or temporary password expired? Ask your administrator for a temporary password.</p><a href="/login?next=practice">Administrator sign-in <ArrowUpRight size={16}/></a></>}
       </section>}
       {d?.reviewer && <fieldset disabled={busy}><section>
         <small>President / Vice President</small><h2>Booking requests</h2>

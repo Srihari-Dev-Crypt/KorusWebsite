@@ -23,6 +23,8 @@ export default async function Login({
       redirect(verified ? "/admin" : "/login?step=verify");
     }
   }
+  const booking = query.next === "practice" && query.step === "forgot";
+  const reset = query.step === "reset";
   const active = Boolean(user && !query.step);
   return (
     <div className="ka-auth">
@@ -30,10 +32,10 @@ export default async function Login({
         <span className="ka-glyph">
           <img src="/images/korus-logo.png" alt="KORUS Music and Dance Society" width={80} height={80} style={{borderRadius:12}} />
         </span>
-        <p className="ka-kicker">KORUS / ARCHIVE ACCESS</p>
-        <h1>{active ? "Your workspace." : "Welcome back."}</h1>
+        <p className="ka-kicker">KORUS / {booking ? "BOOK A SLOT" : reset ? "ACCOUNT RECOVERY" : "ARCHIVE ACCESS"}</p>
+        <h1>{booking ? "Forgot password?" : reset ? "Reset your password" : active ? "Your workspace." : "Welcome back."}</h1>
         <p className="ka-muted">
-          {active
+          {booking ? "Enter the approved email you use for Book a Slot. Open the link in your inbox to choose a new password." : reset ? "Choose a unique password of 15 to 128 characters." : active
             ? "Your society account is signed in."
             : "Sign in with your society account to access your workspace."}
         </p>
@@ -47,7 +49,7 @@ export default async function Login({
         ) : (
           <LoginPanel
             configured={configured}
-            step={query.step}
+            step={booking ? "booking-forgot" : query.step === "booking-forgot" ? undefined : query.step}
             expired={query.notice === "expired"}
           />
         )}

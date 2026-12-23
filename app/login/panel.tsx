@@ -13,7 +13,7 @@ export function LoginPanel({
   expired: boolean;
 }) {
   const [mode, setMode] = useState(
-    step === "reset" ? "reset" : step === "verify" ? "verify" : "login",
+    step === "booking-forgot" ? "forgot" : step === "reset" ? "reset" : step === "verify" ? "verify" : "login",
   );
   const [message, setMessage] = useState(
     expired ? "This sign-in link has expired. Request a new one." : "",
@@ -36,7 +36,7 @@ export function LoginPanel({
     try {
       const db = createClient();
       if (mode === "forgot") {
-        const { error } = await db.auth.resetPasswordForEmail(email, {
+        const { error } = await db.auth.resetPasswordForEmail(email.toLowerCase(), {
           redirectTo: location.origin + "/auth/confirm?next=reset",
         });
         if (error) {
@@ -61,9 +61,9 @@ export function LoginPanel({
           }
           throw result.error;
         }
-        setMessage("Your password has been updated. Sign in to continue.");
-        await db.auth.signOut();
-        setMode("login");
+        const { error } = await db.auth.signOut();
+        setMessage(error ? "Password saved. Sign out before signing in again." : "Password updated. Sign in with your new password.");
+        setMode("done");
         return;
       }
       if (mode === "login") {
@@ -127,6 +127,13 @@ export function LoginPanel({
       setBusy(false);
     }
   }
+  if (mode === "done") return (
+    <div className="ka-stack">
+      <p role="status">{message}</p>
+      <a className="ka-primary" href="/practice/login">Book a Slot sign in</a>
+      <a className="ka-link" href="/login">Archive sign in</a>
+    </div>
+  );
   return (
     <form className="ka-stack" onSubmit={submit} key={mode}>
       {!configured && (
@@ -156,8 +163,8 @@ export function LoginPanel({
               mode === "reset" ? "new-password" : "current-password"
             }
             required
-            minLength={mode === "reset" ? 12 : 1}
-            maxLength={256}
+            minLength={mode === "reset" ? 15 : 1}
+            maxLength={mode === "reset" ? 128 : 256}
           />
         </label>
       )}
@@ -210,7 +217,9 @@ export function LoginPanel({
           Forgot password?
         </button>
       )}
-      {mode === "forgot" && (
+      {step === "booking-forgot" ? (
+        <a className="ka-link" href="/practice/login">Back to Book a Slot</a>
+      ) : mode === "forgot" && (
         <button
           type="button"
           onClick={() => {
